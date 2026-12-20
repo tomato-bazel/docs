@@ -31,10 +31,10 @@ Blast radius(`C`) = `rdeps(//…, C)` — the targets that transitively depend o
 
 ## Computing blast radius
 
-Ask the graph from the CLI, or let a push do it. From a workspace pointed at tbzl:
+Ask the graph from the command line, or let a push do it. The query is plain Bazel:
 
 ```bash
-$ tbzl graph rdeps //lib:greet
+$ bazel query 'rdeps(//..., //lib:greet)'
 # 6 targets — the blast radius of changing //lib:greet
 //lib:greet_test
 //svc:api
@@ -74,5 +74,5 @@ The same queries the console runs are gRPC calls and agent-callable MCP tools. A
 - [Modules reference](/reference/modules/) — every published module, including the graph tooling.
 
 <Callout type="tip">
-Point one workspace at the registry and run `tbzl graph rdeps //your:target` — you'll see a change's real reach before you ever push.
+Point one workspace at the registry and run `bazel query 'rdeps(//..., //your:target)'` — you'll see a change's real reach before you ever push.
 </Callout>
