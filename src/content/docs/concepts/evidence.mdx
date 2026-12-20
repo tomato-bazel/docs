@@ -1,0 +1,68 @@
+---
+title: Evidence labels
+description: Proved, tested, assumed, or direction — the four labels every tomato-bazel claim wears, what each one establishes, and what it does not.
+editPath: concepts/evidence.mdx
+---
+
+import Callout from "../../../components/Callout.astro";
+import Ev from "../../../components/Ev.astro";
+
+Every claim on [tbzl.dev](https://tbzl.dev) and in these docs wears one of four
+labels. The question behind them is always the same: **is it proved, tested, or
+assumed?** A fourth label covers what isn't built.
+
+## The four labels
+
+| Label | It means | It does not mean |
+|---|---|---|
+| <Ev is="proved" /> | A theorem, checked by Lean's kernel, about every input | The shipped implementation was proved, unless the claim says so |
+| <Ev is="tested" /> | Run and observed, on the inputs and platforms named | It holds on other inputs or platforms |
+| <Ev is="assumed" /> | Relied on, and written down as an assumption | Anyone checked it |
+| <Ev is="direction" /> | Intended or designed. Not built | A date |
+
+A dashed outline anywhere in these docs means the same thing as
+<Ev is="direction" />: designed, not implemented.
+
+## Name the boundary you proved
+
+A label is only useful with its scope. The same build can support very different
+claims, and the weaker one is usually the true one:
+
+| Result | Establishes | Does not establish |
+|---|---|---|
+| It compiled | The named executable compiled | Its tests passed |
+| A focused test passed | That behavior, on that fixture and platform | General compatibility |
+| A zero-row gate | No violation in the facts that were projected | The projection saw everything |
+| A self-build matched | Those stages, from those inputs, gave the same bytes | Clean, independent inputs |
+| A benchmark win | That workload, on that runner and filesystem | The ranking elsewhere |
+| A theorem about a model | The model has the property | The code matches the model |
+
+<Callout type="warn" title="An empty result is the easiest one to misread">
+  A query that matches nothing because it is malformed looks exactly like one that
+  matches nothing because the data is clean. That is why every registry
+  [gate](/concepts/gating/) is wired twice: once against a clean fixture, once
+  against a known-bad one.
+</Callout>
+
+## What we assume
+
+Stating assumptions is part of the label system, not an apology for it.
+
+- **Bazel is the oracle.** Roma's output is compared against an independent Bazel
+  build of the same commit. Agreement is evidence about Roma only as far as you
+  trust Bazel.
+- **The gate has a trusted root.** `rules_rdf` and `rules_jena` make the gates run
+  and are themselves in the registry, so they are pinned exactly, outside the
+  gate's own checks.
+- **Measurements are local.** Benchmark results are for the runner and filesystem
+  they ran on.
+
+## Using the labels
+
+- Put the label next to the claim, not in a footnote.
+- If a number can come from a build, don't type it. The
+  [conformance report](/conformance/) and the [module reference](/reference/modules/)
+  are generated for that reason.
+- When a claim stops being true, change its label before you change its wording.
+- Losses stay in. A result that went the other way on a different runner is part
+  of the evidence.
