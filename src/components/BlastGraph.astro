@@ -47,7 +47,7 @@
         if (n.lit || n.changed) { ctx.beginPath(); ctx.arc(p.x, p.y, n.r + 6, 0, 7); ctx.fillStyle = hexA(accent, .14); ctx.fill(); }
         ctx.beginPath(); ctx.arc(p.x, p.y, n.r, 0, 7); ctx.fillStyle = n.off ? node : fill; ctx.fill();
         if (n.test) { ctx.beginPath(); ctx.arc(p.x, p.y, n.r + 3.5, 0, 7); ctx.strokeStyle = leaf; ctx.lineWidth = 1.6; ctx.stroke(); }
-        ctx.font = "600 11px ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.font = "400 11px 'Geist Mono',ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; ctx.textBaseline = "top";
         ctx.fillStyle = n.off ? faint : ((n.lit || n.changed) ? head : muted);
         ctx.fillText("//" + n.id, p.x, p.y + n.r + 5);
       });
@@ -55,7 +55,5 @@
     draw();
     window.addEventListener("resize", draw);
     new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    var mq = matchMedia("(prefers-color-scheme:dark)");
-    if (mq.addEventListener) mq.addEventListener("change", draw);
   })();
 </script>

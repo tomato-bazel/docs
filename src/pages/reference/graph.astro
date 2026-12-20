@@ -145,7 +145,7 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
           var showBig = n.dependents >= 3 && !focusSet, showHover = focusSet && focusSet.has(n.id);
           if (!showBig && !showHover) return;
           var p = toScreen(n);
-          ctx.font = "600 " + (n === hover ? 12 : 11) + "px ui-monospace,Menlo,monospace";
+          ctx.font = (n === hover ? "500 12" : "400 11") + "px 'Geist Mono',ui-monospace,Menlo,monospace";
           ctx.textAlign = "center"; ctx.textBaseline = "top";
           ctx.fillStyle = (n === hover) ? head : (focusSet ? head : muted);
           ctx.fillText(n.id, p.x, p.y + n.r * scale + 4);

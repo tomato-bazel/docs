@@ -11,7 +11,8 @@ export function initDocs(): void {
   const themeBtn = document.getElementById("themeBtn");
   themeBtn?.addEventListener("click", () => {
     let cur = root.getAttribute("data-theme");
-    if (!cur) cur = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+    // No stored choice means the default, which is dark (docs.css :root).
+    if (!cur) cur = "dark";
     const next = cur === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("tbzl-docs-theme", next); } catch (e) {}
