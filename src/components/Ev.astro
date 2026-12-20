@@ -1,0 +1,9 @@
+---
+/**
+ * An evidence label: proved · tested · assumed · direction. Defined in
+ * /concepts/evidence/. Use it wherever a claim could be read as stronger than it is.
+ */
+interface Props { is: "proved" | "tested" | "assumed" | "direction"; }
+const { is } = Astro.props;
+---
+<span class={`ev ev-${is}`}>{is}</span>

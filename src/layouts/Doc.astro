@@ -13,7 +13,7 @@ interface Props {
   breadcrumbs?: Crumb[];
   wide?: boolean;
 }
-const { title, description = "tomato-bazel documentation — the Bazel registry and rules_* for a hermetic, bzlmod-first workflow.", headings = [], badge, editPath, breadcrumbs, wide = false } = Astro.props;
+const { title, description = "tomato-bazel documentation — the build layer for the agent era: a gated Bazel registry and the rules_* that turn skills into rules.", headings = [], badge, editPath, breadcrumbs, wide = false } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const norm = (h: string) => h.replace(/\/+$/, "") || "/";

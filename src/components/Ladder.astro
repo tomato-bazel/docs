@@ -1,0 +1,34 @@
+---
+/**
+ * The ladder, as a figure: where a piece of knowledge sits between prose an agent
+ * follows and something the build enforces. Each rung is one step higher than the
+ * one before it; the bottoms share a floor.
+ *
+ * The load-bearing claim is the direction. Knowledge moves right, and the ratchet
+ * is what stops it moving back.
+ */
+const RUNGS = [
+  { n: "01", name: "skill", what: "Prose an agent follows. Holds when the model remembers it.", ev: "start", label: "start" },
+  { n: "02", name: "rule", what: "Declared inputs and outputs. Hermetic, cached.", ev: "tested", label: "tested" },
+  { n: "03", name: "gate", what: "A query over the graph that must return nothing.", ev: "tested", label: "tested" },
+  { n: "04", name: "proof", what: "A theorem over every input. An unfinished proof fails the build.", ev: "proved", label: "proved" },
+  { n: "05", name: "ratchet", what: "A committed floor. A change that lowers it fails.", ev: "tested", label: "tested" },
+];
+---
+<figure class="gfig ladder">
+  <div class="laxis" aria-hidden="true"><span>neural</span><i></i><span>symbolic</span></div>
+  <div class="lwrap">
+    {RUNGS.map((r, i) => (
+      <div class={`lrung l${i + 1}`}>
+        <div class="ln">{r.n}</div>
+        <div class="lname">{r.name}</div>
+        <div class="lwhat">{r.what}</div>
+        <span class={`ev ev-${r.ev}`}>{r.label}</span>
+      </div>
+    ))}
+  </div>
+  <figcaption class="gcap">
+    Knowledge starts as prose and is kept as a target. <b>The label is the kind of
+    evidence the rung produces</b>, not a grade.
+  </figcaption>
+</figure>

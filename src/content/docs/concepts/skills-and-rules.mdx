@@ -1,0 +1,108 @@
+---
+title: Skills and rules
+description: A skill is knowledge you hope gets followed; a rule is knowledge the build enforces. How prose is promoted to rules, gates and proofs in one graph.
+editPath: concepts/skills-and-rules.mdx
+---
+
+import Callout from "../../../components/Callout.astro";
+import Ladder from "../../../components/Ladder.astro";
+import Ev from "../../../components/Ev.astro";
+
+A **skill** is a page of prose that tells an agent how to do a job. A **rule** is
+a function with declared inputs and declared outputs that runs in a sandbox.
+Skills are where knowledge starts. Rules are where it is kept.
+
+Everything tomato-bazel ships is some part of moving knowledge from the first to
+the second, and making sure it doesn't slide back.
+
+## Why a rule is the better place to keep a promise
+
+A skill works when the model remembers it. That is fine for judgment and bad for
+promises, for three reasons:
+
+- **You can't cache a paragraph.** Advice is paid for again on every run. A rule's
+  declared inputs are a cache key, so the second run is a lookup.
+- **You can't diff an understanding.** Two agents reading the same skill may do
+  different things, and neither leaves a record. A rule's declared outputs are
+  files a gate or a proof can inspect.
+- **Nothing says whether it was followed.** A rule that is wrong fails the build.
+
+"Rule" means exactly what it means in Bazel. That is the point: the mechanism
+already exists, and it already has the properties an agent's work needs.
+
+## The ladder
+
+<Ladder />
+
+Not everything should climb. Search, drafting and triage are where neural systems
+are strongest, and they stay there. What moves is whatever must be true every time.
+
+### Skill
+
+Prose an agent follows: a `SKILL.md`, or the careful comment in a `MODULE.bazel`
+explaining why a toolchain is registered the way it is. Cheap to write, and
+nobody is forced to read it.
+
+### Rule <Ev is="tested" />
+
+Declared inputs, declared outputs, hermetic execution. Some rules in the registry
+that replace a set of instructions with a target:
+
+| Instead of telling an agent | There is a target |
+|---|---|
+| "keep the README in step with the code" | [`rules_readme`](/reference/modules/rules_readme/): the README is a build output with a drift gate |
+| "update the pipeline when you add a job" | [`rules_ci`](/reference/modules/rules_ci/): jobs and pipelines are Bazel targets |
+| "never leave a proof unfinished" | [`rules_lean`](/reference/modules/rules_lean/): `sorry` fails the build |
+| "here is how our agents should behave" | [`rules_agentic_ide`](/reference/modules/rules_agentic_ide/): skills, rulesets and MCP configs are themselves projected from a graph |
+
+The last row is worth a second look. Skills don't disappear. They become build
+outputs, generated from the same graph as everything else, so they can't drift
+from it.
+
+### Gate <Ev is="tested" />
+
+An invariant over the whole graph, written as a query that selects violations.
+Zero rows means it holds; any row is the counterexample. This is how the registry
+is checked. See [Gating](/concepts/gating/) for the mechanism and
+[Conformance](/conformance/) for what the gates find right now.
+
+Gating is also the clearest worked example of promotion. Module versions had to be
+pulled after release, and knowledge of exactly that kind already existed as
+prose in `MODULE.bazel` files. The gate is that prose, made into
+something a build checks.
+
+### Proof <Ev is="proved" />
+
+A theorem is a claim about every input, rechecked by a small trusted kernel.
+`rules_lean` makes that a build step: an unfinished proof fails like a broken
+test, and a new axiom has to appear on an allowlist.
+
+### Ratchet <Ev is="tested" />
+
+A floor that only rises. A change that makes registry conformance worse fails,
+even if conformance was not perfect to begin with. That is what lets a rule be
+introduced into a graph that doesn't yet satisfy it.
+
+## Why this compounds
+
+Two mechanisms, and only these two, are what "gets better over time" means here:
+
+1. **The ratchet.** A promoted skill cannot regress.
+2. **The cache.** A result is computed once, for everyone.
+
+## Promoting a skill
+
+1. Find the instruction that gets forgotten most often.
+2. Name its inputs and its outputs. If you can't, it is judgment, and it should
+   stay a skill.
+3. Write it as a target: a rule if it produces something, a test or a gate if it
+   checks something.
+4. If the graph doesn't satisfy it yet, commit the current count as a floor and
+   ratchet from there.
+
+<Callout type="note" title="Direction, not built">
+  Running an agent's skill *as* a rule inside the engine (declared inputs, no
+  network, no randomness, a cached result) is where [Roma](https://tbzl.dev/features/roma)
+  is headed. It is not in the code today. Today, promotion means writing the
+  target yourself.
+</Callout>

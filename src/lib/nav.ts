@@ -10,8 +10,10 @@ export const NAV: NavGroup[] = [
     { title: "Authoring a module", href: "/authoring-a-module/", snip: "Publish a versioned module with rels." },
   ]},
   { group: "Concepts", items: [
+    { title: "Skills and rules", href: "/concepts/skills-and-rules/", snip: "How prose is promoted to rules, gates and proofs." },
     { title: "Blast radius", href: "/concepts/blast-radius/", badge: "stable", snip: "rdeps — what a change can break." },
     { title: "Gating", href: "/concepts/gating/", snip: "Zero-row invariants proved from the module graph before a version is admitted." },
+    { title: "Evidence labels", href: "/concepts/evidence/", snip: "Proved, tested, assumed, or direction — and what each does not establish." },
   ]},
   { group: "Conformance", items: [
     { title: "Overview", href: "/conformance/", snip: "How the registry is doing against every invariant, right now." },
