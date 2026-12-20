@@ -1,4 +1,10 @@
 ---
+import "@fontsource/geist-sans/400.css";
+import "@fontsource/geist-sans/500.css";
+import "@fontsource/geist-mono/400.css";
+// Preloaded so the first paint uses the real faces instead of waiting on them (LCP).
+import geistSans400 from "@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2?url";
+import geistMono400 from "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2?url";
 import "../styles/docs.css";
 import { NAV, flatNav } from "../lib/nav";
 
@@ -52,6 +58,9 @@ const navIndex = flatNav();
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preload" href={geistSans400} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={geistMono400} as="font" type="font/woff2" crossorigin />
   <script is:inline>
     // set theme before paint to avoid a flash
     try { var t = localStorage.getItem("tbzl-docs-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
