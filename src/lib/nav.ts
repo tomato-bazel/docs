@@ -15,6 +15,14 @@ export const NAV: NavGroup[] = [
     { title: "Gating", href: "/concepts/gating/", snip: "Zero-row invariants proved from the module graph before a version is admitted." },
     { title: "Evidence labels", href: "/concepts/evidence/", snip: "Proved, tested, assumed, or direction — and what each does not establish." },
   ]},
+  { group: "Architecture", items: [
+    { title: "Overview", href: "/architecture/overview/", snip: "The components behind the three products, and the state of each." },
+    { title: "Roma", href: "/architecture/roma/", badge: "preview", snip: "The Bazel-compatible engine in Rust; what its results establish." },
+    { title: "Crova", href: "/architecture/crova/", badge: "preview", snip: "The content-addressed store behind the shared cache." },
+    { title: "Test selection", href: "/architecture/test-selection/", badge: "preview", snip: "modgraph and tap: what a change reaches, and what the graph can't see." },
+    { title: "tbzl CLI", href: "/architecture/tbzl/", badge: "preview", snip: "The command line, not yet released." },
+    { title: "Truss", href: "/architecture/truss/", badge: "design", snip: "A design for one source depot." },
+  ]},
   { group: "Conformance", items: [
     { title: "Overview", href: "/conformance/", snip: "How the registry is doing against every invariant, right now." },
     { title: "Invariants", href: "/conformance/gates/", snip: "The gates: what each proves, and what it currently finds." },

@@ -1,0 +1,37 @@
+---
+title: Truss
+description: A design for one source depot instead of many repositories. A design note; not built as a product.
+badge: design
+editPath: architecture/truss.mdx
+---
+
+import Ev from "../../../components/Ev.astro";
+
+Truss is a design for source control built around one large depot rather than
+many repositories. It is not a product and is not offered today.
+<Ev is="direction" />
+
+## The idea
+
+Git gives a content-addressed history and cheap branches, but each clone carries
+the whole repository and repositories are the unit of everything. A single-depot
+system lets you work on a small view of one large tree, but traditionally tracks
+history per file.
+
+Truss aims to combine the two:
+
+- **One depot.** No repositories to create or split; you mount the part you need.
+- **Lazily materialized worktrees.** Files arrive when they are read.
+- **The change as the object.** One change has one stable identity, even when it
+  spans what would have been several repositories.
+- **A graph over the source.** Build targets and code symbols, so review routing
+  and the set of affected targets come from the graph.
+
+## What exists
+
+- Lean specifications of three-way merge soundness and change-identity
+  preservation. <Ev is="proved" /> These are about the model, not shipped code.
+- Mirroring whole Git organizations into one depot, review and landing, used to
+  dogfood the design. <Ev is="tested" />
+
+Lazy virtual mounts are design only.

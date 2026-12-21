@@ -1,0 +1,43 @@
+---
+title: Architecture overview
+description: The components behind the three tomato-bazel products — the shared build cache, checked dependencies, and test selection — and the state of each.
+editPath: architecture/overview.mdx
+---
+
+import Ev from "../../../components/Ev.astro";
+
+tbzl.dev sells three products. This section is for the people who want to know
+what is underneath them, how far along each piece is, and what each one does not
+claim.
+
+## Products and the components behind them
+
+| Product | Status | Components |
+|---|---|---|
+| Shared build cache | Early access | [Roma](/architecture/roma/)'s REAPI cache server on [Crova](/architecture/crova/) storage. Remote execution on the same service is in development. |
+| Checked dependencies | Available | The module registry and its checks: see [Using the registry](/using-the-registry/), [Gating](/concepts/gating/) and the [conformance report](/conformance/). |
+| Run only the tests a change can reach | Early access | [Graph queries and test selection](/architecture/test-selection/) (modgraph and tap). |
+
+Two more pieces sit around them:
+
+- **[tbzl](/architecture/tbzl/)**, the command line that will front all three. Not yet released.
+- **[Truss](/architecture/truss/)**, a source depot. A design, not a product.
+
+## How the pieces fit
+
+1. **Source.** Code lives in Git today. Truss is the long-term design for one depot.
+2. **Graph.** The Bazel module and target graph is the shared description of the
+   system: modgraph answers questions about it, and test selection and the
+   registry checks read it.
+3. **Build.** Bazel today; Roma is the engine being built to run the same BUILD
+   files.
+4. **Store.** Every build output, and in time depot and Git content, lives in
+   Crova, addressed by its digest.
+5. **Distribute.** Module versions are published to the registry only after its
+   checks pass.
+
+## Reading the status labels
+
+Claims on these pages carry the [evidence labels](/concepts/evidence/):
+<Ev is="proved" /> <Ev is="tested" /> <Ev is="assumed" /> <Ev is="direction" />.
+A label applies to the sentence it sits next to, not to the whole component.
