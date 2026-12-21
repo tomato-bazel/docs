@@ -9,7 +9,7 @@
  */
 const RUNGS = [
   { n: "01", name: "skill", what: "Prose an agent follows. Holds when the model remembers it.", ev: "start", label: "start" },
-  { n: "02", name: "rule", what: "Declared inputs and outputs. Hermetic, cached.", ev: "tested", label: "tested" },
+  { n: "02", name: "rule", what: "Declared inputs and outputs. Sandboxed, cached.", ev: "tested", label: "tested" },
   { n: "03", name: "gate", what: "A query over the graph that must return nothing.", ev: "tested", label: "tested" },
   { n: "04", name: "proof", what: "A theorem over every input. An unfinished proof fails the build.", ev: "proved", label: "proved" },
   { n: "05", name: "ratchet", what: "A committed floor. A change that lowers it fails.", ev: "tested", label: "tested" },
