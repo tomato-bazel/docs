@@ -1,0 +1,65 @@
+---
+title: Roma
+description: A Bazel-compatible build engine in Rust that builds itself byte for byte. What its results establish, and what they don't.
+badge: preview
+editPath: architecture/roma.mdx
+---
+
+import Callout from "../../../components/Callout.astro";
+import Ev from "../../../components/Ev.astro";
+
+Roma is a build engine written in Rust that reads the same `BUILD` files,
+`MODULE.bazel` files and proto contracts as Bazel. It does its own analysis and
+execution and has its own cost-aware cache. It is coming soon, and when it ships
+it runs behind [`tbzl build`](/architecture/tbzl/) rather than as a separate tool.
+
+<Callout type="warn" title="Scope">
+  Roma is a bounded implementation. Every result below is for the workspaces
+  measured. There is no general Bazel-compatibility percentage, and we don't
+  publish one.
+</Callout>
+
+## Why a new engine
+
+Bazel's model is right: a build is a graph of actions with declared inputs and
+outputs, so results can be cached and only what changed is rebuilt. Applying that
+model to everything an agent does needs an engine that starts fast, has a small
+footprint, and is written in a language that can be modeled formally. Rust meets
+the first two and makes the third possible later.
+
+Roma's working rules forbid the shortcuts that would make a build pass without
+being right: no repository-name exceptions, no placeholder providers, and no
+silent fallback to Bazel.
+
+## Results
+
+| Result | Label |
+|---|---|
+| Two builds from fresh roots produce byte-identical binaries (stage 1 = stage 2) | <Ev is="tested" /> |
+| An independent Bazel build of the same commit produces the same bytes | <Ev is="tested" /> |
+| All 160 targets in Roma's own workspace load, analyze and build | <Ev is="tested" /> |
+| Roma builds Crova: all 78 targets, every test target passing | <Ev is="tested" /> |
+| Bazel is the oracle these comparisons trust | <Ev is="assumed" /> |
+
+## What a result establishes
+
+Roma keeps these apart, and so should anyone citing it.
+
+| Result | Establishes | Does not establish |
+|---|---|---|
+| Compile only | The named executable compiled | Its tests passed |
+| Focused test | That behavior, on that fixture and platform | General rule compatibility |
+| Bazel builds Roma | Roma builds and tests under Bazel | Roma can build the same graph |
+| Self-host census | Load, analyze and build verdicts for the listed workspace | Clean independent inputs |
+| Clean self-build | A stage consumed only Roma-owned inputs | Every project's rules and platforms |
+
+## Where it's going
+
+- **Remote execution** on the same service as the shared cache. <Ev is="direction" />
+- **Skills as rules.** Under deterministic preconditions (no randomness, no
+  network), an agent's skill has the shape of a build action: declared inputs,
+  declared outputs, a cacheable result. Running one as a node in the graph is the
+  goal; it is not in the code today. <Ev is="direction" />
+- **A semantics to prove things about.** Lifting the engine into a representation
+  with a Lean semantics, so rules can be proved to obey stated invariants. Roma has
+  no Lean today. <Ev is="direction" />

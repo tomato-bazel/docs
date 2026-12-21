@@ -51,3 +51,5 @@ registry resolves one coherent version of each third-party dependency.
   computed from the graph.
 - **[Evidence labels](/concepts/evidence/)** — proved, tested, assumed, or
   direction: the label every claim here wears.
+- **[Architecture](/architecture/overview/)** — the components behind the three
+  products (Roma, Crova, test selection, the tbzl CLI), and the state of each.

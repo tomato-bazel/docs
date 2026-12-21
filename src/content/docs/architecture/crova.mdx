@@ -1,0 +1,59 @@
+---
+title: Crova
+description: The content-addressed store behind the shared build cache. What its digest checks stop, what they don't, and what its proofs and benchmarks cover.
+badge: preview
+editPath: architecture/crova.mdx
+---
+
+import Callout from "../../../components/Callout.astro";
+import Ev from "../../../components/Ev.astro";
+
+Crova is a content-addressed store. Build outputs are its first namespace; source
+depot content and Git objects are the next two. It is the storage behind the
+[shared build cache](/architecture/overview/), and it is in development, not yet
+production-ready.
+
+## One pool, several namespaces
+
+A change usually crosses several systems, such as a Git host, a build cache and
+whatever scratch space agents use, and each keeps its own copy of the bytes.
+Crova keeps one pool and treats each system as a namespace on it.
+
+Content is addressed canonically by BLAKE3. Other identities map onto it through
+a secondary index (SHA-256 digests for the Remote Execution API, Git object IDs
+for Git), so the same bytes are stored once even when they arrive under different
+names. Git is a storage namespace here, not a Git wire-protocol server.
+
+## What the digest check stops
+
+Every upload and every read is checked against its digest. A blob whose bytes do
+not match the digest it claims is rejected. <Ev is="tested" />
+
+<Callout type="warn" title="What it does not stop">
+  A digest check proves the bytes match their name. It does not judge whether the
+  bytes are what a build *should* have produced. An output with a correct digest,
+  referenced by a poisoned action-cache entry, passes. That is an access-control
+  question: who may write action results.
+</Callout>
+
+## The proof found the bug first
+
+Crova's eviction order is specified in Lean. Checking the specification produced
+two counterexamples in the comparator that had already shipped: cases where
+saturation broke transitivity, so the order was not an order. The specified fix is
+proved to rank those cases consistently. <Ev is="proved" /> The proof is about the
+specification; the shipped comparator was changed to match it, and that
+correspondence is tested, not proved. <Ev is="tested" />
+
+The mapped index also has a TLA+ model with safety and liveness configurations.
+
+## Benchmarks, with the losses left in
+
+Local, single-client runs. The ranking changes with the runner and the filesystem.
+
+- Compared against Xet, restic, Git LFS, Borg and DVC on ingest and reads, and
+  against other remote-cache servers as a Bazel cache.
+- Against Xet on one local slate with the packed backend: 16 wins, 4 losses.
+  Crova wins on latency and loses on space. <Ev is="tested" />
+- An earlier backend lost to Xet on ingest on hosted runners. The packed backend
+  came after.

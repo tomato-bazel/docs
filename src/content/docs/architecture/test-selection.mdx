@@ -1,0 +1,50 @@
+---
+title: Graph queries and test selection
+description: modgraph answers what a change reaches; tap runs only the tests it reaches. What they add over Bazel with a cache, and what the graph cannot see.
+badge: preview
+editPath: architecture/test-selection.mdx
+---
+
+import Callout from "../../../components/Callout.astro";
+import Ev from "../../../components/Ev.astro";
+
+Two components behind the "run only the tests a change can reach" product.
+
+## modgraph: answer "what does this change reach?"
+
+modgraph loads a Bazel module or target graph, freezes it, and serves read-only
+queries over gRPC, with the same queries exposed as agent (MCP) tools: `deps`,
+`rdeps`, `somepath`, `target_kind` and `module_stats`. Each graph is pinned to a
+repository at a commit and replaced when that repository syncs. See
+[Blast radius](/concepts/blast-radius/) for the idea.
+
+The graph comes from `bazel query`, which is **unconfigured**: a `select()`
+contributes every branch, so reverse dependencies over-approximate. That errs on
+the side of running more, never fewer.
+
+## tap: run only the tests a change reaches
+
+tap maps changed files to their owning targets, takes the reverse dependencies
+in the graph, and keeps the test targets: in Bazel terms,
+`kind(test, rdeps(//..., changed))`. It reports why each test was selected, and
+tracks flaky tests and finds the change that broke a test (culprit-finding).
+
+The public `rules_tap` ships a prebuilt CLI; the selection engine itself is not
+open source.
+
+## What it adds over Bazel with a cache
+
+Bazel with a remote cache already skips a test whose inputs are unchanged: it
+returns the cached result. tap adds:
+
+- **Selection before invocation**, so CI asks for a few targets, not `//...`.
+- **The reason** each test was selected.
+- **Flake tracking and culprit-finding.**
+
+## What the graph cannot see
+
+<Callout type="warn" title="Outside the graph">
+  Changes to flags and `.bazelrc`, toolchains, or `MODULE.bazel` are not edges in
+  the target graph. Selection driven by the graph alone will not see them: run
+  everything when they change.
+</Callout>
