@@ -1,0 +1,22 @@
+# How this repository's npm build becomes a Bazel build. `tbzl convert` reads
+# this file and writes the Bazel files from it, so change this one, not those.
+schema = "tomato.convert.v1"
+importer = { version = "0.2.0" }
+
+[[project]]
+root = "."
+tool = "npm"
+level = "linked"
+# What docs.yml runs, after it has refreshed the generated references.
+oracle = "npm ci && npm run build"
+toolchain = { node = "20.20.2" }
+
+# esbuild, fsevents and sharp have install scripts. The site comes out the same
+# on Linux without running them.
+[[decision]]
+id = "npm:.#builds:allowed"
+builds = []
+
+[[decision]]
+id = "npm:.#outputs:build"
+outputs = ["dist/"]
