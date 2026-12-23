@@ -23,3 +23,24 @@ jobs:
           repository-cache: true
           disk-cache: ${{ github.workflow }}
       - run: bazel build //:build
+
+  # Fails when a source file, the lock or .tomato changed and the Bazel files were
+  # not written again. Fix it with `tbzl convert`.
+  #
+  # A job of its own, so that no dependency of the site runs beside the token. A
+  # pull request from a fork gets no secrets, so the check waits for main there.
+  current:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mint a read-only token for the tbzl release
+        id: tbzl-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.FASTVERK_APP_ID }}
+          private-key: ${{ secrets.FASTVERK_APP_PRIVATE_KEY }}
+          owner: tomato-bazel
+          repositories: tbzl
+          permission-contents: read
