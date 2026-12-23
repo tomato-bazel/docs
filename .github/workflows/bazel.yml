@@ -44,3 +44,15 @@ jobs:
           owner: tomato-bazel
           repositories: tbzl
           permission-contents: read
+      - name: Check that the Bazel files are current
+        env:
+          GH_TOKEN: ${{ steps.tbzl-token.outputs.token }}
+          TBZL_VERSION: v0.2.0
+          TBZL_SHA256: ed49a5da021412fa8cae381b575dac5ce72c4d38474383e7ada1f2f98ff75445
+        run: |
+          set -euo pipefail
+          asset="tbzl-${TBZL_VERSION}-linux-amd64.tar.gz"
+          gh release download "${TBZL_VERSION}" --repo tomato-bazel/tbzl --pattern "${asset}" --dir "${RUNNER_TEMP}"
+          echo "${TBZL_SHA256}  ${RUNNER_TEMP}/${asset}" | sha256sum --check
+          tar -xzf "${RUNNER_TEMP}/${asset}" -C "${RUNNER_TEMP}" tbzl
+          "${RUNNER_TEMP}/tbzl" convert --frozen
