@@ -19,21 +19,21 @@
     <div class="parrow" aria-hidden="true"><span>project</span></div>
 
     <div class="pstage">
-      <div class="ptag rust">Rust — extraction only</div>
+      <div class="ptag rust">Rust: extraction only</div>
       <div class="pbox one"><code>facts.ttl</code></div>
     </div>
 
     <div class="parrow" aria-hidden="true"><span>rdf_dataset</span></div>
 
     <div class="pstage">
-      <div class="ptag bazel">Bazel — every gate is a target</div>
+      <div class="ptag bazel">Bazel: one target per gate</div>
       <div class="pbox">
         <code class="hit">sparql_query_test(*.rq)</code>
         <code class="soon">rdf_validate_test(shapes)</code>
       </div>
       <div class="pnote">
-        one target per invariant · zero rows means it holds
-        <span class="soonnote">the convention tier is not built yet</span>
+        Zero rows means the invariant holds.
+        <span class="soonnote">The convention tier is not built yet.</span>
       </div>
     </div>
 
@@ -45,7 +45,7 @@
     </div>
   </div>
   <figcaption class="gcap">
-    Adding an invariant is <b>one query file plus one target</b> — no Rust rebuild.
-    Dashed boxes are designed, not implemented.
+    Adding an invariant takes one query file and one target. Dashed boxes are designed, not
+    implemented.
   </figcaption>
 </figure>

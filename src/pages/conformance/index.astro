@@ -20,14 +20,14 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
 ---
 <Doc
   title="Registry conformance"
-  description={`${t.findings} findings across ${t.gates} machine-checked invariants over the tomato-bazel registry.`}
+  description={`${t.findings} findings across ${t.gates} invariants checked over the tomato-bazel registry.`}
   headings={headings}
   breadcrumbs={crumbs}
 >
   <p>
     Every invariant here is a <a class="link" href="/concepts/gating/">zero-row gate</a>: the
     query selects <em>violations</em>, so an empty result set means the invariant holds and
-    any row is a counterexample you can act on. They run as Bazel targets over a projection
+    any row is a counterexample. They run as Bazel targets over a projection
     of the registry's <code class="ic">MODULE.bazel</code> graph.
   </p>
 
@@ -47,8 +47,8 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
           conformance-report workflow</a>.</>
         ) : (
           <>The report carries no <code>generated_at</code>, which is what a local
-          {" "}<code>bazel build //gates:report</code> produces — provenance is stamped only when CI
-          publishes. Treat these numbers as whatever projection was on disk.</>
+          {" "}<code>bazel build //gates:report</code> produces. Only a CI run adds the date, so these numbers may
+          describe a local copy of the registry.</>
         )}
       </p>
     </Callout>
@@ -60,7 +60,7 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
         hint: `across ${t.gates} invariants` },
       { value: `${t.cleanGates}/${t.gates}`, label: "invariants clean",
         tone: t.cleanGates === t.gates ? "ok" : undefined,
-        hint: t.cleanGates === t.gates ? "the whole registry holds" : "a clean gate returns zero rows" },
+        hint: "a clean gate returns zero rows" },
       { value: `${t.modules - t.dirtyModules}/${t.modules}`, label: "modules clean",
         tone: t.dirtyModules === 0 ? "ok" : undefined,
         hint: `${pct(t.modules - t.dirtyModules, t.modules)} of the registry` },
@@ -72,10 +72,9 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
 
   <h2 id="invariants">The invariants<a class="anchor" href="#invariants">#</a></h2>
   <p>
-    Five gates today. Each is one <code class="ic">.rq</code> file plus one Bazel target, so
-    adding an invariant needs no code change — and the rationale on each page is extracted
-    from the query's own header comment, which is why the documentation cannot drift from the
-    gate it documents.
+    There are {t.gates} gates. Each is one <code class="ic">.rq</code> file plus one Bazel target, so
+    adding an invariant needs no code change. The rationale on each page is extracted from the
+    query's own header comment.
   </p>
 
   <div class="gategrid">
@@ -83,15 +82,14 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
   </div>
 
   <p>
-    <a class="link" href="/conformance/gates/">All five in detail →</a>
+    <a class="link" href="/conformance/gates/">Invariants by family</a>
   </p>
 
   <h2 id="modules">Modules<a class="anchor" href="#modules">#</a></h2>
   <p>
     <strong>{t.dirtyModules} of {t.modules} modules</strong> have at least one finding.
-    Worst first, because the point of a scoreboard is to say what to fix next. Each row goes
-    to that module's reference page, where its findings sit beside the
-    {" "}<code class="ic">bazel_dep</code> lines that cause them.
+    The modules with the most come first. Each row links to the module's reference page, which
+    shows its findings with its dependencies.
   </p>
 
   <Scoreboard modules={report.modules} codeFor={codeFor} />
@@ -102,16 +100,13 @@ const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) *
     the registry's module graph to RDF, runs every <code class="ic">.rq</code> against it as a
     Bazel target, and emits the result as a
     {" "}<code class="ic">tomato.gate.v1.ConformanceReport</code>. This site fetches that
-    message and renders it. Nothing is computed here: every count above is a field in the
-    report, and if one is wrong, the query is wrong.
+    message and renders it. Every count above is a field in the report.
   </p>
 
-  <Callout type="note" title="Not a judgement">
+  <Callout type="note" title="A finding does not assign blame">
     <p>
-      A gate reports; it does not rank blame. Registry-level invariants like C1 say
-      "this atom is live at two versions", not "this module is at fault" — so they are
-      counted here and attributed per-module only where a companion query makes that
-      meaningful, as <a class="link" href="/conformance/atoms/">contested atoms</a>.
+      Registry-level invariants like C1 say that an atom is live at two versions, not that one
+      module is at fault. They are counted here, and shown per module only as <a class="link" href="/conformance/atoms/">contested atoms</a>.
     </p>
   </Callout>
 </Doc>

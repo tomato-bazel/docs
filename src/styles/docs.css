@@ -65,10 +65,6 @@
   .brand b .dot{color:var(--accent-bright);}
   .brand .kind{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;
     border:1px solid var(--line-2);border-radius:2px;padding:2px 6px;margin-left:2px;}
-  .ver{margin-left:2px;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line-2);
-    border-radius:2px;padding:5px 9px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;}
-  .ver:hover{border-color:var(--faint);color:var(--text);}
-  .ver .car{opacity:.6;}
 
   /* first-class search */
   .search{margin-left:auto;flex:1;max-width:400px;}
@@ -160,6 +156,9 @@
   figure.gfig .gcap{padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-family:var(--mono);}
   figure.gfig .gcap b{color:var(--accent);font-weight:500;}
   .gwrap{padding:10px;}
+  /* The scripts size the canvas bitmap by devicePixelRatio, so the box needs its own
+     size. Without one, the bitmap sets the layout and the figure grows on every redraw. */
+  .gwrap canvas{display:block;width:100%;height:300px;}
 
   /* reference table */
   .tbl{margin:22px 0;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;}
@@ -253,7 +252,6 @@
     aside.side.open{transform:none;}
     .scrim2.open{display:block;position:fixed;inset:var(--hdr) 0 0;z-index:55;background:rgba(0,0,0,.34);}
     .main{padding:24px 20px 80px;}
-    .ver{display:none;}
   }
   @media (max-width:560px){
     article h1{font-size:30px;} .lead{font-size:17px;}
@@ -279,6 +277,8 @@ article pre.astro-code{background:var(--raise) !important;border:1px solid var(-
 article pre.astro-code code{color:var(--shiki-dark);background:none;font-family:var(--mono);}
 article pre.astro-code code span{color:var(--shiki-dark);}
 :root[data-theme="light"] article pre.astro-code code,:root[data-theme="light"] article pre.astro-code code span{color:var(--shiki-light);}
+/* GitHub Dark's comment gray is 3.8:1 on this background. */
+:root:not([data-theme="light"]) article pre.astro-code code span[style*="--shiki-dark:#6A737D"]{color:#8b949e;}
 article pre.astro-code::-webkit-scrollbar{height:9px;}
 article pre.astro-code::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px;}
 .copybtn{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:11px;color:var(--muted);
@@ -388,8 +388,7 @@ a.depchip:hover{border-color:var(--accent);background:var(--accent-wash);}
 .vlegend .sizehint{color:var(--faint);}
 .vbtn{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line-2);border-radius:2px;padding:6px 12px;background:var(--surface);cursor:pointer;}
 .vbtn:hover{color:var(--head);border-color:var(--faint);}
-.vinestage{position:relative;height:clamp(440px,68vh,720px);
-  background:radial-gradient(130% 120% at 50% -10%, color-mix(in srgb,var(--accent) 6%,transparent), transparent 62%);}
+.vinestage{position:relative;height:clamp(440px,68vh,720px);}
 .vinestage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;}
 .vinetip{position:absolute;z-index:5;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:3px;
   padding:9px 12px;display:flex;flex-direction:column;gap:2px;max-width:260px;}
@@ -401,9 +400,8 @@ a.depchip:hover{border-color:var(--accent);background:var(--accent-wash);}
 
 /* link to the graph from the modules index */
 .graphcta{display:flex;align-items:center;gap:12px;margin:18px 0 4px;border:1px solid var(--line-2);border-radius:3px;
-  padding:14px 18px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 70%),var(--surface);transition:border-color .14s;}
+  padding:14px 18px;transition:border-color .14s;}
 .graphcta:hover{border-color:var(--accent);}
-.graphcta .gi{font-size:22px;line-height:1;}
 .graphcta .gt{font-family:var(--display);font-weight:500;color:var(--head);}
 .graphcta .gd{font-size:13px;color:var(--muted);margin-top:1px;}
 .graphcta .ga{margin-left:auto;color:var(--accent);font-family:var(--mono);font-size:13px;}
@@ -574,8 +572,6 @@ a.depchip:hover{border-color:var(--accent);background:var(--accent-wash);}
 
 /* the ladder figure: skill → rule → gate → proof → ratchet */
 .gfig.ladder .lwrap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:18px 16px 16px;align-items:stretch;}
-.gfig.ladder .laxis{display:flex;align-items:center;gap:10px;padding:14px 16px 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);}
-.gfig.ladder .laxis i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line-2),var(--accent-bright) 45%,var(--leaf));}
 .lrung{border:1px solid var(--line);border-radius:3px;padding:11px 12px 12px;background:var(--bg);display:flex;flex-direction:column;min-width:0;}
 .lrung .ln{font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--faint);}
 .lrung .lname{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--head);margin-top:4px;}
@@ -591,12 +587,11 @@ a.depchip:hover{border-color:var(--accent);background:var(--accent-wash);}
 /* ── tbzl.dev visual system ───────────────────────────────────────────────
    Applied in place so the generated reference and conformance pages keep their
    markup. Mono caps for chrome only; hairlines instead of fills and shadows;
-   accent for the active thing and nothing else; figures captioned FIG. n. ── */
+   accent for the active thing and nothing else. ── */
 
 /* header */
 header.top{background:color-mix(in srgb,var(--bg) 90%,transparent);height:var(--hdr);}
 .brand .kind{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:var(--muted);}
-.ver{font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
 button.search-trigger{height:34px;background:transparent;border-color:var(--line-2);font-size:13.5px;}
 button.search-trigger:hover{background:var(--raise);}
 .kbd{border-bottom-width:1px;background:transparent;}
@@ -612,7 +607,7 @@ button.search-trigger:hover{background:var(--raise);}
 aside.side{border-right-color:var(--line);}
 
 /* page header */
-.crumb{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);}
+.crumb{font-family:var(--body);font-size:13.5px;letter-spacing:0;color:var(--faint);}
 .crumb a{color:var(--muted);}
 article .h1row + p,.lead{font-size:19px;color:var(--muted);line-height:1.5;}
 article > h2:first-of-type{border-top:0;padding-top:8px;}
@@ -630,39 +625,33 @@ article pre.astro-code{background:var(--surface) !important;border-color:var(--l
 article table,.tbl{border-color:var(--line);}
 article thead th,.tbl thead th{background:transparent;border-bottom:1px solid var(--line-2);color:var(--faint);font-weight:400;letter-spacing:.07em;}
 
-/* callouts: square hairline box, mono caps title */
+/* callouts: square hairline box, sentence-case title */
 .cal{background:transparent;border-color:var(--line);border-left-width:1px;padding:14px 16px;}
-.cal .ct{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
+.cal .ct{font-weight:500;font-size:14.5px;letter-spacing:0;margin-bottom:4px;}
 .cal.tip{background:transparent;border-left:2px solid var(--leaf);}
 .cal.warn{background:transparent;border-left:2px solid var(--amber);}
 .cal.imp{background:transparent;border-left:2px solid var(--accent);}
 .cal.note{border-left:2px solid var(--line-2);}
 
-/* figures: the caption moves to the top and is numbered per page, FIG. n */
-article{counter-reset:fig;}
+/* figures: the caption moves to the top */
 figure.gfig{display:flex;flex-direction:column;background:var(--surface);border-color:var(--line);}
-figure.gfig .gcap{order:-1;border-top:0;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;
-  letter-spacing:.07em;color:var(--muted);padding:9px 14px;display:block;}
-figure.gfig .gcap::before{counter-increment:fig;content:"FIG. " counter(fig);display:inline-block;margin-right:10px;
-  padding:0 6px;border:1px solid var(--line-2);border-radius:2px;color:var(--text);}
+figure.gfig .gcap{order:-1;border-top:0;border-bottom:1px solid var(--line);font-family:var(--body);font-size:13.5px;
+  color:var(--muted);padding:9px 14px;display:block;}
 figure.gfig .gcap b{color:var(--head);font-weight:400;}
 .pstage{background:var(--bg);}
 .pbox code{background:transparent;}
 .lrung{background:var(--bg);}
-.gfig.ladder .laxis i{height:1px;}
 
 /* stats, gate cards, module cards: hairline grids, light numbers */
 .stat{background:transparent;border-color:var(--line);}
-.stat .sl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text);}
+.stat .sl{font-family:var(--body);font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--text);}
 .gcard,.modcard,.pn a,.graphcta,.vinewrap{background:transparent;border-color:var(--line);}
 .gcard:hover,.modcard:hover,.pn a:hover,.graphcta:hover{border-color:var(--line-2);background:var(--surface);}
 .gcard .gcode,.confsec .cfhead .gcode{background:transparent;}
-.graphcta{background:transparent;}
 .graphcta .gt{font-weight:400;}
 .pn .dir{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:var(--faint);}
 .pn .ttl{font-weight:400;font-size:16px;}
 .vinebar{background:transparent;}
-.vinestage{background:none;}
 .brow:hover{background:transparent;border-color:var(--line);}
 .nofind{background:transparent;border-left-width:2px;}
 

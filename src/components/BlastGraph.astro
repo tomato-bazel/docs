@@ -4,7 +4,7 @@
 ---
 <figure class="gfig">
   <div class="gwrap"><canvas id="brg" width="720" height="300"></canvas></div>
-  <figcaption class="gcap">Changing <b>//lib:greet</b> lights its reverse-dependencies — 6 targets, 2 of them tests. Nodes outside that set are provably unaffected.</figcaption>
+  <figcaption class="gcap">Changing <b>//lib:greet</b> affects the 7 targets that depend on it. The 2 ringed in green are tests.</figcaption>
 </figure>
 
 <script>
@@ -27,10 +27,6 @@
       { id: "x:vendor", x: .52, y: .04, r: 7, off: true }
     ];
     var E = [[0,1],[0,2],[0,8],[1,3],[2,4],[3,5],[4,5],[4,6],[3,7],[6,7]];
-    function hexA(hex, a) {
-      var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
-      return "rgba(" + parseInt(h.slice(0,2),16) + "," + parseInt(h.slice(2,4),16) + "," + parseInt(h.slice(4,6),16) + "," + a + ")";
-    }
     function draw() {
       var W = cv.clientWidth || 720, H = cv.clientHeight || 300, DPR = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -44,10 +40,11 @@
       });
       nodes.forEach(function (n) {
         var p = P(n), fill = (n.changed || n.lit) ? accent : node;
-        if (n.lit || n.changed) { ctx.beginPath(); ctx.arc(p.x, p.y, n.r + 6, 0, 7); ctx.fillStyle = hexA(accent, .14); ctx.fill(); }
         ctx.beginPath(); ctx.arc(p.x, p.y, n.r, 0, 7); ctx.fillStyle = n.off ? node : fill; ctx.fill();
         if (n.test) { ctx.beginPath(); ctx.arc(p.x, p.y, n.r + 3.5, 0, 7); ctx.strokeStyle = leaf; ctx.lineWidth = 1.6; ctx.stroke(); }
         ctx.font = "400 11px 'Geist Mono',ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        var tw = ctx.measureText("//" + n.id).width;
+        ctx.fillStyle = css("--surface"); ctx.fillRect(p.x - tw / 2 - 3, p.y + n.r + 4, tw + 6, 14); // keep edges off the label
         ctx.fillStyle = n.off ? faint : ((n.lit || n.changed) ? head : muted);
         ctx.fillText("//" + n.id, p.x, p.y + n.r + 5);
       });

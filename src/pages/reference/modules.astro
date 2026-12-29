@@ -14,7 +14,7 @@ const groups = ORDER.map((cat) => ({
 const headings = groups.map((g) => ({ depth: 2, slug: g.slug, text: g.cat }));
 const rulesCount = groups.find((g) => g.cat === "Bazel rules")?.items.length ?? 0;
 ---
-<Doc title="Modules" description={`Every module in the tomato-bazel registry — ${data.count} total, generated from the registry.`} headings={headings} editPath="../../tools/gen_modules.py">
+<Doc title="Modules" description={`Every module in the tomato-bazel registry: ${data.count} in all.`} headings={headings} editPath="../../tools/gen_modules.py">
   <p>
     <strong>{data.count} modules</strong> in the
     <a class="link" href="https://github.com/tomato-bazel/bazel-registry">tomato-bazel registry</a>
@@ -25,22 +25,20 @@ const rulesCount = groups.find((g) => g.cat === "Bazel rules")?.items.length ?? 
   </p>
 
   <a class="graphcta" href="/reference/graph/">
-    <span class="gi">🍅</span>
-    <div><div class="gt">See the registry as a tomato vine</div><div class="gd">Every module a tomato, every bazel_dep a vine — hover to trace dependencies.</div></div>
-    <span class="ga">Open graph →</span>
+    <div><div class="gt">Dependency graph</div><div class="gd">Every module and the bazel_deps between them.</div></div>
+    <span class="ga">Open graph</span>
   </a>
 
   <a class="graphcta" href="/conformance/">
-    <span class="gi">✓</span>
     <div>
       <div class="gt">
         {conformance.totals.dirtyModules === 0
           ? "Every module passes every invariant"
           : `${conformance.totals.dirtyModules} of ${conformance.totals.modules} modules have a conformance finding`}
       </div>
-      <div class="gd">{conformance.totals.findings} findings across {conformance.totals.gates} machine-checked invariants, proved from the module graph.</div>
+      <div class="gd">{conformance.totals.findings} findings across {conformance.totals.gates} invariants.</div>
     </div>
-    <span class="ga">Open report →</span>
+    <span class="ga">Open report</span>
   </a>
 
   <div class="modfilter">

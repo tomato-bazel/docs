@@ -40,8 +40,8 @@ const prev = report.gates[idx - 1];
 const next = report.gates[idx + 1];
 ---
 <Doc
-  title={`${gate.code} — ${gate.title}`}
-  description={`${gate.family}. ${n === 0 ? "Currently holds." : `${n} finding${n === 1 ? "" : "s"} in the registry today.`}`}
+  title={`${gate.code}: ${gate.title}`}
+  description={`${gate.family}. ${n === 0 ? "Holds today." : `${n} finding${n === 1 ? "" : "s"} in the registry today.`}`}
   headings={headings}
   breadcrumbs={crumbs}
   badge={n === 0 ? "stable" : undefined}
@@ -58,8 +58,7 @@ const next = report.gates[idx + 1];
     <p>
       This is a <strong>registry-level</strong> invariant: it reports that the registry as a
       whole is inconsistent, not that any one module is at fault. So its findings are not
-      attributed to a module — where a per-module view is meaningful, a companion query
-      supplies it as <a class="link" href="/conformance/atoms/">contested atoms</a>.
+      attributed to a module. The per-module view is <a class="link" href="/conformance/atoms/">contested atoms</a>.
     </p>
   )}
 
@@ -67,14 +66,14 @@ const next = report.gates[idx + 1];
   {Rationale ? (
     <div class="rationale"><Rationale /></div>
   ) : (
-    <p style="color:var(--muted)">This gate's query carries no header comment, so there is no rationale to show — which is itself worth fixing in <a class="link" href={gate.sourceUrl}>the query</a>.</p>
+    <p style="color:var(--muted)">This gate's query carries no header comment, so there is no rationale to show. See <a class="link" href={gate.sourceUrl}>the query</a>.</p>
   )}
 
   <h2 id="findings">Findings<a class="anchor" href="#findings">#</a></h2>
   {n > 0 && (
     <p>
-      <strong>{n} finding{n === 1 ? "" : "s"}.</strong> Each row is a counterexample — the
-      columns are the query's own, in the order it selects them.
+      <strong>{n} finding{n === 1 ? "" : "s"}.</strong> Each row is a counterexample, with the
+      columns the query selects.
     </p>
   )}
   <FindingsTable vars={gate.vars} rows={gate.rows} mono={MONO} />
@@ -83,13 +82,13 @@ const next = report.gates[idx + 1];
     {prev ? (
       <a href={`/conformance/gates/${prev.id}/`}>
         <div class="dir">← Previous</div>
-        <div class="ttl">{prev.code} — {prev.title}</div>
+        <div class="ttl">{prev.code}: {prev.title}</div>
       </a>
     ) : <span></span>}
     {next && (
       <a class="next" href={`/conformance/gates/${next.id}/`}>
         <div class="dir">Next →</div>
-        <div class="ttl">{next.code} — {next.title}</div>
+        <div class="ttl">{next.code}: {next.title}</div>
       </a>
     )}
   </div>

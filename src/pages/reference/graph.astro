@@ -24,8 +24,8 @@ for (const m of modules)
 const crumbs = [{ label: "Docs", href: "/" }, { label: "Reference" }, { label: "Dependency graph" }];
 const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
 ---
-<Doc title="Dependency graph" description="The tomato-bazel registry as a tomato vine — every module a tomato, every bazel_dep a vine." headings={[]} breadcrumbs={crumbs} wide>
-  <p>The registry, grown as a vine. Every <strong>tomato is a module</strong> — the riper and bigger, the more other modules depend on it — and every <strong>green vine is a <code class="ic">bazel_dep</code></strong>. {nodes.length} modules, {edges.length} in-registry dependencies. Hover a tomato to trace its vines; click to open its page.</p>
+<Doc title="Dependency graph" description="Every module in the tomato-bazel registry and the bazel_deps between them, as a graph." headings={[]} breadcrumbs={crumbs} wide>
+  <p>Each tomato is a module, drawn larger when more modules depend on it. Each green vine is a <code class="ic">bazel_dep</code>. There are {nodes.length} modules and {edges.length} dependencies within the registry. Hover over a tomato to see its dependencies, or click it to open its page.</p>
 
   <div class="vinewrap">
     <div class="vinebar">
@@ -37,7 +37,7 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
         <span class="vl"><i class="dot rules"></i> ruleset</span>
         <span class="vl"><i class="dot tool"></i> module / tool</span>
         <span class="vl"><i class="vine"></i> depends on</span>
-        <span class="vl sizehint">◦ → ● size = dependents</span>
+        <span class="vl sizehint">larger = more dependents</span>
       </div>
       <button id="vinereset" class="vbtn" type="button">Reset</button>
     </div>
@@ -48,7 +48,7 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
     </div>
   </div>
 
-  <p style="color:var(--muted);font-size:13.5px;margin-top:18px">Biggest hub: <a class="link" href={`/reference/modules/${topHub.id}/`}>{topHub.id}</a> ({topHub.dependents} dependents). This graph is generated from every module's <code class="ic">MODULE.bazel</code>, so it tracks the registry automatically. Deps on the BCR (e.g. <code class="ic">platforms</code>, <code class="ic">bazel_skylib</code>) aren't shown — only vines within the registry.</p>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:18px">Most depended on: <a class="link" href={`/reference/modules/${topHub.id}/`}>{topHub.id}</a> ({topHub.dependents} dependents). This graph is generated from every module's <code class="ic">MODULE.bazel</code>, and leaves out dependencies on the BCR, such as <code class="ic">platforms</code> and <code class="ic">bazel_skylib</code>.</p>
 
   <script define:vars={{ nodes, edges }}>
     (function () {
@@ -122,7 +122,7 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
       }
       function draw() {
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-        var tomato = css("--accent-bright") || "#E64A33", deep = "#B4231A",
+        var tomato = css("--accent-bright") || "#E64A33",
             leaf = css("--leaf") || "#3FA34D", leafDk = "#2E7D3A", muted = css("--muted"), head = css("--head"), faint = css("--faint"), line = css("--line-2");
         // edges (vines)
         E.forEach(function (e) {
@@ -138,7 +138,7 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
         var order = N.slice().sort(function (a, b) { return a.r - b.r; });
         order.forEach(function (n) {
           var p = toScreen(n), r = n.r * scale, dim = focusSet && !focusSet.has(n.id);
-          drawTomato(p.x, p.y, r, n, dim, n === hover, tomato, deep, leaf, leafDk, line);
+          drawTomato(p.x, p.y, r, n, dim, n === hover, tomato, head, leaf, leafDk);
         });
         // labels: hubs always, hovered always
         order.forEach(function (n) {
@@ -151,22 +151,12 @@ const topHub = [...nodes].sort((a, b) => b.dependents - a.dependents)[0];
           ctx.fillText(n.id, p.x, p.y + n.r * scale + 4);
         });
       }
-      function drawTomato(x, y, r, n, dim, isHover, tomato, deep, leaf, leafDk, line) {
+      function drawTomato(x, y, r, n, dim, isHover, tomato, head, leaf, leafDk) {
         ctx.save();
         if (dim) ctx.globalAlpha = 0.22;
-        // glow on hover / hubs
-        if (isHover || n.dependents >= 4) {
-          ctx.beginPath(); ctx.arc(x, y, r + 6, 0, 7);
-          ctx.fillStyle = "rgba(230,74,51," + (isHover ? 0.20 : 0.10) + ")"; ctx.fill();
-        }
-        // body — glossy red radial
-        var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.2, x, y, r * 1.15);
-        g.addColorStop(0, isHover ? "#FF6a4e" : tomato); g.addColorStop(1, deep);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = tomato; ctx.fill();
         // rules vs tool: tool gets a thin ring
         if (n.cat === "tool") { ctx.lineWidth = 1.4; ctx.strokeStyle = leaf; ctx.globalAlpha *= 0.9; ctx.stroke(); ctx.globalAlpha /= 0.9; }
-        // gloss highlight
-        ctx.beginPath(); ctx.arc(x - r * 0.32, y - r * 0.34, r * 0.28, 0, 7); ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.fill();
         // calyx (green star) for bigger tomatoes
         if (r >= 7) {
           ctx.strokeStyle = leaf; ctx.lineWidth = Math.max(1.2, r * 0.14); ctx.lineCap = "round";

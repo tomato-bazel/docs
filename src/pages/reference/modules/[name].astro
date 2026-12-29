@@ -76,7 +76,7 @@ const recent = [...mod.versions_detail].reverse();
 ---
 <Doc
   title={mod.name}
-  description={mod.description || `${mod.name} — a ${kind} in the tomato-bazel registry (latest ${mod.latest}).`}
+  description={mod.description || `${mod.name} is a ${kind} in the tomato-bazel registry (latest ${mod.latest}).`}
   headings={headings}
   breadcrumbs={crumbs}
   editPath="../../tools/gen_modules.py"
@@ -139,12 +139,12 @@ const recent = [...mod.versions_detail].reverse();
     {!conf ? (
       <p style="color:var(--muted)">
         Not yet assessed. The <a class="link" href="/conformance/">conformance report</a> is
-        regenerated weekly from the live registry, so a module published since the last run —
-        or one the resolver cannot resolve — has no findings recorded either way.
+        regenerated weekly from the live registry, so a module published since the last run,
+        or one the resolver cannot resolve, has no findings recorded either way.
       </p>
     ) : findings.length === 0 && contested.length === 0 ? (
       <p class="nofind">
-        No findings — this module passes every gate that applies to it, and resolves the same
+        No findings. This module passes every gate that applies to it, and resolves the same
         version of every third-party atom as the rest of the registry.
       </p>
     ) : (
@@ -180,8 +180,8 @@ const recent = [...mod.versions_detail].reverse();
             <h3 id="contested">Contested atoms</h3>
             <p style="color:var(--muted)">
               Third-party modules where this module resolves a different version than others
-              do. Not a violation of anything this module did — it is the actionable form of a
-              registry-level convergence finding, and the sentence a maintainer can act on.
+              do. The module broke no rule. The registry has more than one live version of the
+              atom, and moving to a common one fixes it.
             </p>
             <div class="tbl atomtbl"><div class="tbl-scroll"><table>
               <thead><tr><th>Atom</th><th>Resolved here</th><th>Elsewhere</th></tr></thead>

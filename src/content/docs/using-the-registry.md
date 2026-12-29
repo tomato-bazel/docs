@@ -4,7 +4,7 @@ description: Add registry.tbzl.dev to your .bazelrc and depend on a module.
 editPath: using-the-registry.md
 ---
 
-Point Bazel at the tomato-bazel registry and depend on any published module — every version is immutable and integrity-checked.
+Point Bazel at the tomato-bazel registry and depend on any published module. Every version is immutable, and Bazel checks its integrity hash.
 
 ## Add the registry
 
@@ -25,7 +25,7 @@ In `MODULE.bazel`:
 bazel_dep(name = "rules_tomato", version = "0.1.2")
 ```
 
-Pins resolve to an immutable module version — `registry.tbzl.dev/modules/<name>/<version>/` (`MODULE.bazel` + `source.json`). Version files are cached hard by the CDN; the mutable index (`metadata.json`) is served with a short TTL, so a freshly-published version is visible within about a minute.
+A pin resolves to `registry.tbzl.dev/modules/<name>/<version>/`, which holds `MODULE.bazel` and `source.json` and never changes. The CDN caches those files for a long time. The index, `metadata.json`, has a short TTL, so a new version is visible within about a minute.
 
 ## What's published
 
