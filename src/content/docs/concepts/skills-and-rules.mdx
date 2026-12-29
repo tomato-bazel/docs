@@ -9,37 +9,32 @@ import Ladder from "../../../components/Ladder.astro";
 import Ev from "../../../components/Ev.astro";
 
 A **skill** is a page of prose that tells an agent how to do a job. A **rule** is
-a function with declared inputs and declared outputs that runs in a sandbox.
-Skills are where knowledge starts. Rules are where it is kept.
+a function with declared inputs and declared outputs that runs in a sandbox. "Rule"
+means what it means in Bazel. tomato-bazel is for moving knowledge from skills into
+rules and keeping it there.
 
-Everything tomato-bazel ships is some part of moving knowledge from the first to
-the second, and making sure it doesn't slide back.
+## What a rule does that a skill can't
 
-## Why a rule is the better place to keep a promise
+A skill works when the model remembers it. That is fine for judgment. For something
+that must hold every time, a rule is better in three ways:
 
-A skill works when the model remembers it. That is fine for judgment and bad for
-promises, for three reasons:
+- **It is cached.** An agent pays to read a skill on every run. A rule's declared
+  inputs are a cache key, so the second run is a lookup.
+- **It leaves a record.** Two agents reading the same skill may do different things. A
+  rule's declared outputs are files that a gate or a proof can inspect.
+- **It fails visibly.** Nothing says whether a skill was followed. A rule that is
+  wrong fails the build.
 
-- **You can't cache a paragraph.** Advice is paid for again on every run. A rule's
-  declared inputs are a cache key, so the second run is a lookup.
-- **You can't diff an understanding.** Two agents reading the same skill may do
-  different things, and neither leaves a record. A rule's declared outputs are
-  files a gate or a proof can inspect.
-- **Nothing says whether it was followed.** A rule that is wrong fails the build.
-
-"Rule" means exactly what it means in Bazel. That is the point: the mechanism
-already exists, and it already has the properties an agent's work needs.
-
-## The ladder
+## From skill to proof
 
 <Ladder />
 
-Not everything should climb. Search, drafting and triage are where neural systems
-are strongest, and they stay there. What moves is whatever must be true every time.
+Not everything should move. Search, drafting and triage are where neural systems are
+strongest, and they stay there. What moves is whatever must be true every time.
 
 ### Skill
 
-Prose an agent follows: a `SKILL.md`, or the careful comment in a `MODULE.bazel`
+Prose an agent follows: a `SKILL.md`, or a comment in a `MODULE.bazel`
 explaining why a toolchain is registered the way it is. Cheap to write, and
 nobody is forced to read it.
 
@@ -56,9 +51,8 @@ that replace a set of instructions with a target:
 | "never leave a proof unfinished" | [`rules_lean`](/reference/modules/rules_lean/): `sorry` fails the build |
 | "here is how our agents should behave" | [`rules_agentic_ide`](/reference/modules/rules_agentic_ide/): skills, rulesets and MCP configs are themselves projected from a graph |
 
-The last row is worth a second look. Skills don't disappear. They become build
-outputs, generated from the same graph as everything else, so they can't drift
-from it.
+In the last row, the skills themselves become build outputs, generated from the same
+graph as everything else, so they stay in step with it.
 
 ### Gate <Ev is="tested" />
 
@@ -67,10 +61,9 @@ Zero rows means it holds; any row is the counterexample. This is how the registr
 is checked. See [Gating](/concepts/gating/) for the mechanism and
 [Conformance](/conformance/) for what the gates find right now.
 
-Gating is also the clearest worked example of promotion. Module versions had to be
-pulled after release, and knowledge of exactly that kind already existed as
-prose in `MODULE.bazel` files. The gate is that prose, made into
-something a build checks.
+Gating is also an example of promotion. Module versions had to be pulled after
+release, although comments in `MODULE.bazel` files already held knowledge of exactly
+that kind. The gate turns those comments into something a build checks.
 
 ### Proof <Ev is="proved" />
 
@@ -80,16 +73,14 @@ test, and a new axiom has to appear on an allowlist.
 
 ### Ratchet <Ev is="tested" />
 
-A floor that only rises. A change that makes registry conformance worse fails,
-even if conformance was not perfect to begin with. That is what lets a rule be
-introduced into a graph that doesn't yet satisfy it.
+A recorded level that no change may lower. A change that makes registry conformance
+worse fails, even if conformance was not perfect to begin with. So you can introduce a
+rule into a graph that doesn't satisfy it yet.
 
-## Why this compounds
+## How a build gets better over time
 
-Two mechanisms, and only these two, are what "gets better over time" means here:
-
-1. **The ratchet.** A promoted skill cannot regress.
-2. **The cache.** A result is computed once, for everyone.
+- **The ratchet** keeps a promoted skill from regressing.
+- **The cache** means a result is computed once, for everyone.
 
 ## Promoting a skill
 
@@ -98,8 +89,8 @@ Two mechanisms, and only these two, are what "gets better over time" means here:
    stay a skill.
 3. Write it as a target: a rule if it produces something, a test or a gate if it
    checks something.
-4. If the graph doesn't satisfy it yet, commit the current count as a floor and
-   ratchet from there.
+4. If the graph doesn't satisfy it yet, commit the current count as the
+   level that no change may make worse.
 
 <Callout type="note" title="Direction, not built">
   Running an agent's skill *as* a rule inside the engine (declared inputs, no

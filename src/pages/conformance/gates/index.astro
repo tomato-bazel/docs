@@ -20,14 +20,14 @@ const t = report.totals;
 ---
 <Doc
   title="Invariants"
-  description="The gates: what each one proves about a module before it enters the registry, and what it currently finds."
+  description="The gates: what each one checks before a module version enters the registry, and what it finds today."
   headings={headings}
   breadcrumbs={crumbs}
 >
   <p>
-    {t.gates} invariants, grouped by family. The family letter comes from the gate's id —
+    {t.gates} invariants, grouped by family. The first letter of a gate's id is its family:
     <strong>S</strong> supply chain, <strong>C</strong> convergence, <strong>D</strong> dev-deps
-    and toolchains — and each gate is one <code class="ic">.rq</code> file plus one Bazel target.
+    and toolchains. Each gate is one <code class="ic">.rq</code> file plus one Bazel target.
   </p>
 
   {families.map((f) => (
@@ -42,9 +42,9 @@ const t = report.totals;
   <Callout type="note" title="Two families are designed, not built">
     <p>
       <strong>K</strong> (capability) and <strong>V</strong> (semver) exist in the gate's family
-      table and in its design diagram, but have no queries yet — and V1 was
-      <em>dropped</em> deliberately, because <code>compatibility_level</code> is a no-op as of
-      Bazel 8.6.0 / 9.1.0. So is the SHACL convention tier. What is listed above is what runs.
+      table and design diagram, but have no queries. V1 was dropped, because
+      <code>compatibility_level</code> is a no-op as of Bazel 8.6.0 / 9.1.0. The SHACL convention
+      tier is not built either.
     </p>
   </Callout>
 </Doc>

@@ -8,9 +8,10 @@ editPath: architecture/test-selection.mdx
 import Callout from "../../../components/Callout.astro";
 import Ev from "../../../components/Ev.astro";
 
-Two components behind the "run only the tests a change can reach" product.
+modgraph and tap are the two components behind the "run only the tests a change can
+reach" product.
 
-## modgraph: answer "what does this change reach?"
+## modgraph: what a change reaches
 
 modgraph loads a Bazel module or target graph, freezes it, and serves read-only
 queries over gRPC, with the same queries exposed as agent (MCP) tools: `deps`,
@@ -19,10 +20,10 @@ repository at a commit and replaced when that repository syncs. See
 [Blast radius](/concepts/blast-radius/) for the idea.
 
 The graph comes from `bazel query`, which is **unconfigured**: a `select()`
-contributes every branch, so reverse dependencies over-approximate. That errs on
-the side of running more, never fewer.
+contributes every branch, so reverse dependencies can include more targets than one
+configuration needs. That can run extra tests, never fewer.
 
-## tap: run only the tests a change reaches
+## tap: which tests to run
 
 tap maps changed files to their owning targets, takes the reverse dependencies
 in the graph, and keeps the test targets: in Bazel terms,

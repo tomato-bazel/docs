@@ -22,10 +22,10 @@ macOS on x86-64 and ARM. The releases are not public yet. When it ships it runs 
 
 ## Why a new engine
 
-Bazel's model is right: a build is a graph of actions with declared inputs and
-outputs, so results can be cached and only what changed is rebuilt. Applying that
-model to everything an agent does needs an engine that starts fast, has a small
-footprint, and is written in a language that can be modeled formally. Rust meets
+Roma keeps Bazel's model: a build is a graph of actions with declared inputs and
+outputs, so results can be cached and only what changed is rebuilt. We want to apply
+that model to everything an agent does. That needs an engine that starts fast, has a
+small footprint, and is written in a language that can be modeled formally. Rust meets
 the first two and makes the third possible later.
 
 Roma's working rules forbid the shortcuts that would make a build pass without
@@ -41,7 +41,7 @@ silent fallback to Bazel.
 | All 160 targets in Roma's own workspace load, analyze and build | <Ev is="tested" /> |
 | Roma builds Crova: all 78 targets, every test target passing | <Ev is="tested" /> |
 | 26 of our open source `rules_*` repositories pin a Roma alpha in CI | <Ev is="tested" /> |
-| Bazel is the oracle these comparisons trust | <Ev is="assumed" /> |
+| Bazel, which these comparisons trust, is correct | <Ev is="assumed" /> |
 
 ## Remote execution
 
@@ -86,7 +86,7 @@ that gap.
 
 ## What a result establishes
 
-Roma keeps these apart, and so should anyone citing it.
+Cite a Roma result only for what it establishes.
 
 | Result | Establishes | Does not establish |
 |---|---|---|
@@ -103,6 +103,6 @@ Roma keeps these apart, and so should anyone citing it.
   network), an agent's skill has the shape of a build action: declared inputs,
   declared outputs, a cacheable result. Running one as a node in the graph is the
   goal; it is not in the code today. <Ev is="direction" />
-- **A semantics to prove things about.** Lifting the whole engine into a representation
+- **A formal semantics.** Lifting the whole engine into a representation
   with a Lean semantics, so rules can be proved to obey stated invariants. The proofs
   above are separate pieces, not that. <Ev is="direction" />

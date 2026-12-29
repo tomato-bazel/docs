@@ -36,11 +36,11 @@ not match the digest it claims is rejected. <Ev is="tested" />
   question: who may write action results.
 </Callout>
 
-## The proof found the bug first
+## A bug the proof found
 
 Crova's eviction order is specified in Lean. Checking the specification produced
 two counterexamples in the comparator that had already shipped: cases where
-saturation broke transitivity, so the order was not an order. The specified fix is
+saturation broke transitivity, so the ranking contradicted itself. The specified fix is
 proved to rank those cases consistently, and the Rust that ships is proved to give
 that order. <Ev is="proved" />
 
@@ -69,7 +69,7 @@ eviction driver also have TLA+ models.
 - **A cluster.** Several servers can share one bucket and act as one store.
   Experimental: no deployment uses it. <Ev is="tested" />
 
-## Benchmarks, with the losses left in
+## Benchmarks
 
 Local, single-client runs. The ranking changes with the runner and the filesystem.
 

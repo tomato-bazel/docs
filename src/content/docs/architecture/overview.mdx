@@ -1,14 +1,13 @@
 ---
 title: Architecture overview
-description: The components behind the three tomato-bazel products — the shared build cache, checked dependencies, and test selection — and the state of each.
+description: The components behind the three tomato-bazel products (the shared build cache, checked dependencies and test selection) and the state of each.
 editPath: architecture/overview.mdx
 ---
 
 import Ev from "../../../components/Ev.astro";
 
-tbzl.dev sells three products. This section is for the people who want to know
-what is underneath them, how far along each piece is, and what each one does not
-claim.
+This section covers the components behind the three products on tbzl.dev: what each
+one does, how far along it is, and what it does not claim.
 
 ## Products and the components behind them
 
@@ -18,7 +17,7 @@ claim.
 | Checked dependencies | Available | The module registry and its checks: see [Using the registry](/using-the-registry/), [Gating](/concepts/gating/) and the [conformance report](/conformance/). |
 | Run only the tests a change can reach | Early access | [Graph queries and test selection](/architecture/test-selection/) (modgraph and tap). |
 
-Two more pieces sit around them:
+Two more pieces are not products:
 
 - **[tbzl](/architecture/tbzl/)**, the command line that will front all three. Not yet public.
 - **[Truss](/architecture/truss/)**, a source depot. In use internally, not a product.

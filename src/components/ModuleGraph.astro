@@ -4,7 +4,7 @@ const { name, deps, usedBy } = Astro.props;
 ---
 <figure class="gfig">
   <div class="gwrap"><canvas id="modgraph" width="720" height="300"></canvas></div>
-  <figcaption class="gcap"><b>{name}</b> in the registry graph — <span style="color:var(--muted)">what it depends on (left)</span> and what depends on it (right).</figcaption>
+  <figcaption class="gcap"><b>{name}</b> in the registry graph: what it depends on (left) and what depends on it (right).</figcaption>
 </figure>
 
 <script define:vars={{ name, deps, usedBy }}>
@@ -16,10 +16,6 @@ const { name, deps, usedBy } = Astro.props;
     var css = function (v) { return getComputedStyle(root).getPropertyValue(v).trim(); };
     var L = deps.slice(0, 7), R = usedBy.slice(0, 7);
     var moreL = deps.length - L.length, moreR = usedBy.length - R.length;
-    function hexA(hex, a) {
-      var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
-      return "rgba(" + parseInt(h.slice(0,2),16) + "," + parseInt(h.slice(2,4),16) + "," + parseInt(h.slice(4,6),16) + "," + a + ")";
-    }
     function col(y, n, i) { return n <= 1 ? y * 0.5 : 0.12 + (i / (n - 1)) * 0.76; }
     function draw() {
       var W = cv.clientWidth || 720, H = cv.clientHeight || 300, DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -41,7 +37,6 @@ const { name, deps, usedBy } = Astro.props;
       if (moreL > 0) label(lx - 10, H - 16, "+" + moreL + " more", css("--faint"), "right");
       if (moreR > 0) label(rx + 10, H - 16, "+" + moreR + " more", css("--faint"), "left");
       // center node
-      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, 7); ctx.fillStyle = hexA(accent, .14); ctx.fill();
       ctx.beginPath(); ctx.arc(cx, cy, 15, 0, 7); ctx.fillStyle = accent; ctx.fill();
       label(cx, cy + 30, name, head, "center");
     }
