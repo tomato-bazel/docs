@@ -10,8 +10,9 @@ import Ev from "../../../components/Ev.astro";
 
 Roma is a build engine written in Rust that reads the same `BUILD` files,
 `MODULE.bazel` files and proto contracts as Bazel. It does its own analysis and
-execution and has its own cost-aware cache. It is coming soon, and when it ships
-it runs behind [`tbzl build`](/architecture/tbzl/) rather than as a separate tool.
+execution and has its own cost-aware cache. It is in alpha, with builds for Linux and
+macOS on x86-64 and ARM. The releases are not public yet. When it ships it runs behind
+[`tbzl build`](/architecture/tbzl/) rather than as a separate tool.
 
 <Callout type="warn" title="Scope">
   Roma is a bounded implementation. Every result below is for the workspaces
@@ -39,7 +40,49 @@ silent fallback to Bazel.
 | An independent Bazel build of the same commit produces the same bytes | <Ev is="tested" /> |
 | All 160 targets in Roma's own workspace load, analyze and build | <Ev is="tested" /> |
 | Roma builds Crova: all 78 targets, every test target passing | <Ev is="tested" /> |
+| 26 of our open source `rules_*` repositories pin a Roma alpha in CI | <Ev is="tested" /> |
 | Bazel is the oracle these comparisons trust | <Ev is="assumed" /> |
+
+## Remote execution
+
+Roma's server implements the Remote Execution API: a cache, and workers that run
+actions sent to it by Bazel or by Roma. Our own projects build on it by default.
+<Ev is="tested" /> It is not offered to anyone else yet.
+
+On Linux, actions run in a sandbox with no network, and an action that downloads
+something fails.
+
+## Speed against Bazel
+
+Building Roma's own binary on one shared build machine on 28 December 2026, 32 jobs,
+two rounds each, with each tool in its fastest setup. <Ev is="tested" />
+
+| Build | Roma | Bazel |
+|---|---|---|
+| From empty | 149 s | 117 s |
+| One file edited | 17 s | 41 s |
+| Nothing changed, first build after an edit | 7.4 s | 0.9 s |
+| Nothing changed, after that | 0.2 s | 0.4 s |
+
+Roma loses from empty and on the first unchanged build. The edit is faster because
+Roma can compile the workspace's own Rust crates incrementally, which is off by
+default: those results stay on the machine and never enter a shared cache.
+
+## What is proved
+
+Each proof covers one small part, not the engine. <Ev is="proved" />
+
+| Statement | About |
+|---|---|
+| Two different actions never encode to the same cache key bytes | Roma's Rust, as the compiler reads it |
+| A directory linked whole into a sandbox holds only declared files | Roma's Rust, as the compiler reads it |
+| Builds that share a cache end with the outputs a build without one gives | A model written by hand |
+| A plan that is used again is the plan Roma would make now | A model written by hand |
+
+The first assumes SHA-256 has no collisions. The models assume, among other things,
+that the sandbox holds and that only Roma's own runs write results to the cache. If the
+code moves away from a model, the proof does not notice; tests on the real code cover
+that gap.
 
 ## What a result establishes
 
@@ -55,11 +98,11 @@ Roma keeps these apart, and so should anyone citing it.
 
 ## Where it's going
 
-- **Remote execution** on the same service as the shared cache. <Ev is="direction" />
+- **Remote builds for customers**, on the same service as the shared cache. <Ev is="direction" />
 - **Skills as rules.** Under deterministic preconditions (no randomness, no
   network), an agent's skill has the shape of a build action: declared inputs,
   declared outputs, a cacheable result. Running one as a node in the graph is the
   goal; it is not in the code today. <Ev is="direction" />
-- **A semantics to prove things about.** Lifting the engine into a representation
-  with a Lean semantics, so rules can be proved to obey stated invariants. Roma has
-  no Lean today. <Ev is="direction" />
+- **A semantics to prove things about.** Lifting the whole engine into a representation
+  with a Lean semantics, so rules can be proved to obey stated invariants. The proofs
+  above are separate pieces, not that. <Ev is="direction" />

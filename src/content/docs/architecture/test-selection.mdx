@@ -26,8 +26,8 @@ the side of running more, never fewer.
 
 tap maps changed files to their owning targets, takes the reverse dependencies
 in the graph, and keeps the test targets: in Bazel terms,
-`kind(test, rdeps(//..., changed))`. It reports why each test was selected, and
-tracks flaky tests and finds the change that broke a test (culprit-finding).
+`kind(test, rdeps(//..., changed))`. It prints the labels to run. When a change can
+rewire the whole graph, it prints every test.
 
 The public `rules_tap` ships a prebuilt CLI; the selection engine itself is not
 open source.
@@ -38,13 +38,14 @@ Bazel with a remote cache already skips a test whose inputs are unchanged: it
 returns the cached result. tap adds:
 
 - **Selection before invocation**, so CI asks for a few targets, not `//...`.
-- **The reason** each test was selected.
-- **Flake tracking and culprit-finding.**
+- **Flake tracking and culprit-finding**, which finds the change that broke a test.
+  <Ev is="direction" />
 
 ## What the graph cannot see
 
 <Callout type="warn" title="Outside the graph">
   Changes to flags and `.bazelrc`, toolchains, or `MODULE.bazel` are not edges in
-  the target graph. Selection driven by the graph alone will not see them: run
-  everything when they change.
+  the target graph. tap runs every test when `MODULE.bazel`, `WORKSPACE`, `.bazelrc`
+  or anything under `tools/bazel/` changes. It does not notice a toolchain defined
+  elsewhere, or a deleted file that only a `glob()` named. Run everything for those.
 </Callout>

@@ -17,12 +17,10 @@ See what the gates currently find in the
 
 ## The problem it solves
 
-The registry publishes 74 modules across 314 versions, and until recently
-**nothing validated an entry**. `rels release` computes the integrity hash itself
-and it is never re-verified; there is no PR-triggered check in the registry repo
-at all.
+For its first few hundred versions, **nothing validated an entry** in the registry.
+`rels release` computed the integrity hash itself, and no check ran on a pull request.
 
-That cost shows up as *reactive yanking* — finding out from a consumer, then
+That cost showed up as *reactive yanking* — finding out from a consumer, then
 pulling the version:
 
 - **`rules_cc_host 0.1.0`** — yanked, "cannot work as a `bazel_dep`".
@@ -32,6 +30,10 @@ Both are failures a graph invariant catches at publish time. And the knowledge
 was already written down: the `MODULE.bazel` files in `rules_k8s` and `rules_lean`
 carry careful prose explaining exactly why they register toolchains the way they
 do. Gating turns that prose into something a build can check.
+
+The gates now run on every pull request to the registry, as a required check. The
+registry does not pass all of them yet, so the check is a ratchet: a pull request that
+adds a finding to any gate can't merge.
 
 ## A gate is a query that must return nothing
 

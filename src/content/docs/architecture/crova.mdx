@@ -41,11 +41,33 @@ not match the digest it claims is rejected. <Ev is="tested" />
 Crova's eviction order is specified in Lean. Checking the specification produced
 two counterexamples in the comparator that had already shipped: cases where
 saturation broke transitivity, so the order was not an order. The specified fix is
-proved to rank those cases consistently. <Ev is="proved" /> The proof is about the
-specification; the shipped comparator was changed to match it, and that
-correspondence is tested, not proved. <Ev is="tested" />
+proved to rank those cases consistently, and the Rust that ships is proved to give
+that order. <Ev is="proved" />
 
-The mapped index also has a TLA+ model with safety and liveness configurations.
+## What else is proved about the code
+
+These are about the shipped Rust, read into Lean by Charon and Aeneas, or about Rust
+generated from the Lean source. <Ev is="proved" />
+
+- **Eviction** picks only blobs that may go: never depot or Git content.
+- **Chunk boundaries** fall where the reference rule puts them, for every input.
+- **Durable writes and removals.** Once a write of depot or Git content is
+  acknowledged, the blob and its claim stay until a removal decides to delete them.
+  This holds for any number of servers, in any order, if any of them stops midway.
+- **The index on disk** keeps an acknowledged entry through a power loss, where it is the only copy.
+
+The proofs cover the decisions, not the code that reads files and sends requests. For
+that they rest on a model of the disk and the bucket. The index, the cluster and the
+eviction driver also have TLA+ models.
+
+## Built, and off by default
+
+- **Compression.** Blobs can be kept in packs with Zstandard. On one 2 GB sample of
+  our own build cache it stored 581 MB. <Ev is="tested" />
+- **Any S3-compatible bucket.** The durable tier needs conditional writes, not AWS.
+  SeaweedFS passes the live test suite, with its `fsync` setting on. <Ev is="tested" />
+- **A cluster.** Several servers can share one bucket and act as one store.
+  Experimental: no deployment uses it. <Ev is="tested" />
 
 ## Benchmarks, with the losses left in
 

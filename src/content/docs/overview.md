@@ -28,7 +28,7 @@ common --registry=https://bcr.bazel.build/
 Then depend on any module in your `MODULE.bazel`:
 
 ```python
-bazel_dep(name = "rules_lean", version = "0.3.2")
+bazel_dep(name = "rules_lean", version = "0.7.5")
 ```
 
 See [Using the registry](/using-the-registry/) for the details, or browse every published module in the [Modules reference](/reference/modules/).

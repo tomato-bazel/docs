@@ -22,7 +22,7 @@ Bazel consults registries left-to-right, so a module present in both resolves fr
 In `MODULE.bazel`:
 
 ```python
-bazel_dep(name = "rules_tomato", version = "0.1.1")
+bazel_dep(name = "rules_tomato", version = "0.1.2")
 ```
 
 Pins resolve to an immutable module version — `registry.tbzl.dev/modules/<name>/<version>/` (`MODULE.bazel` + `source.json`). Version files are cached hard by the CDN; the mutable index (`metadata.json`) is served with a short TTL, so a freshly-published version is visible within about a minute.

@@ -23,7 +23,7 @@ Modules are published to the registry with the `rels` tool (in [`tomato-bazel/ba
      --repo tomato-bazel/<repo> --version 0.1.0 --name <module_name>
    ```
 
-3. Commit + push. `registry.tbzl.dev` serves the new version within about a minute — and it appears in the [Modules reference](/reference/modules/) on the next docs build.
+3. Open a pull request. The [gates](/concepts/gating/) run on it, and it can merge only if it adds no finding. `registry.tbzl.dev` serves the new version within about a minute of the merge — and it appears in the [Modules reference](/reference/modules/) on the next docs build.
 
 ## Conventions
 

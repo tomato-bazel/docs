@@ -1,15 +1,15 @@
 ---
 title: Truss
-description: A design for one source depot instead of many repositories. A design note; not built as a product.
-badge: design
+description: One source depot instead of many repositories. Parts of it run internally; it is not a product.
+badge: preview
 editPath: architecture/truss.mdx
 ---
 
 import Ev from "../../../components/Ev.astro";
 
 Truss is a design for source control built around one large depot rather than
-many repositories. It is not a product and is not offered today.
-<Ev is="direction" />
+many repositories. Parts of it work and are used internally. It is not a
+product and is not offered today.
 
 ## The idea
 
@@ -34,4 +34,7 @@ Truss aims to combine the two:
 - Mirroring whole Git organizations into one depot, review and landing, used to
   dogfood the design. <Ev is="tested" />
 
-Lazy virtual mounts are design only.
+- A read-only volume on macOS: a commit's source, with its Bazel target and
+  action graphs as folders you can browse. <Ev is="tested" />
+
+Lazy, writable worktrees are design only. <Ev is="direction" />
