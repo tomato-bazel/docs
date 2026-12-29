@@ -12,7 +12,7 @@ cross-session counterpart to the per-server direct launchers in
 [`mcp-hosts.md`](#doc-mcp-hosts) — and it's the existing **mcp-gateway**
 (today KG-only) extended from "serve the knowledge graph" to "serve the KG
 *plus* multiplex external backends." It is the hermetic, bazel-native,
-KG-aware analogue of `docker mcp gateway run` (which savvi already uses).
+KG-aware analogue of `docker mcp gateway run` (which a downstream workspace already uses).
 
 ### Why a daemon
 

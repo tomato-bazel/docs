@@ -13,10 +13,10 @@ fastverk then enumerates and reacts to webhooks exactly as it does for GitHub.
 
 fastverk integrates with GitHub across five planes (read/discovery, write/cascade,
 per-user connect, a service-wide "app" identity, and webhooks). We want the same
-capability for **self-hosted GitLab** (e.g. `gitlab.savvifi.com` today, the
+capability for **self-hosted GitLab** (e.g. `gitlab.example.com` today, the
 in-cluster `gitlab` namespace after migration, and — eventually — customer-owned
-GitLab instances). The network path from aion-dev to `gitlab.savvifi.com` is already
-open (see OPS-880 / `savvi-ops!199`).
+GitLab instances). The network path from aion-dev to `gitlab.example.com` is already
+open (see OPS-880 / an internal change).
 
 The blocker is conceptual, not mechanical: **GitLab has no equivalent of a GitHub
 App** — no single installable object that mints per-installation tokens. For
@@ -94,7 +94,7 @@ paths converge on the same installation record.
 PK `provider` = `"gitlab"`, SK `host`):
 
 ```
-host                 e.g. "gitlab.savvifi.com"      (instance identity / base URL)
+host                 e.g. "gitlab.example.com"      (instance identity / base URL)
 oauth_client_id
 oauth_client_secret_ref   -> Secrets Manager arn
 service_account_token_ref -> Secrets Manager arn
@@ -190,7 +190,7 @@ machine; keep that contract.
 ### Rollout / phasing
 
 1. **M1 — enumeration:** Helm wiring + per-user token plumbing + flip catalog + GitLab
-   `open_issue`. Target `gitlab.savvifi.com` first (live + bridged). *Delivers the
+   `open_issue`. Target `gitlab.example.com` first (live + bridged). *Delivers the
    token-authenticated `200` we couldn't run earlier.*
 2. **M2 — per-user connect:** `connect/gitlab` OAuth arm + connections SK migration.
 3. **M3 — admin install:** installations table + auto-provision bootstrap + manual
@@ -200,7 +200,7 @@ machine; keep that contract.
 
 ### Open questions
 
-- First webhook target: legacy `gitlab.savvifi.com` vs in-cluster `gitlab` namespace
+- First webhook target: legacy `gitlab.example.com` vs in-cluster `gitlab` namespace
   (post-migration canonical). Both can reach the public Lambda Function URL.
 - Whether to also expose the `forge` crate's richer GitLab **write** ops (auto-merge,
   cascade) through the plugin, or keep those confined to wave.

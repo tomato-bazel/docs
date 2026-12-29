@@ -44,7 +44,7 @@ walk + materialize loop see a deduplicated package list.
 ### 0.7.2 — graceful skip for platform-incompatible packages
 
 Real-world lockfiles often pin packages whose wheels only cover
-some platforms (Datadog's `ddtrace`, the SAVVI private mirror's
+some platforms (Datadog's `ddtrace`, a private mirror's
 build of `ddtrace` ships Linux + Windows wheels only; macOS arm64
 local dev hits a wall). The reachability filter walks every edge
 without a marker, so these packages get visited and v0.7.1 then

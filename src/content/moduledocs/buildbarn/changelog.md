@@ -18,11 +18,11 @@ bazel-registry entries (CloudFormation side) and the chart's own `Chart.yaml` ve
 
 ### 0.0.1 — initial extraction
 
-Extracted from `infra/control-plane` (savvi) and parameterized for reuse.
+Extracted from `infra/control-plane` and parameterized for reuse.
 
 - **chart/** `buildbarn` Helm chart 0.1.0 — the full RBE topology (frontend / scheduler /
   storage / worker / browser) as first-class Helm templates (was a kustomize overlay over
-  upstream `bb-deployments`). Values cover the savvi hardening delta: gRPC-TLS frontend +
+  upstream `bb-deployments`). Values cover the hardening delta: gRPC-TLS frontend +
   internet-facing NLB, `wait-for-scheduler` init container, worker right-sizing + concurrency,
   scheduler execution-timeout, action-image + platform `container-image`, rbe-worker placement.
 - **deploy/** CloudFormation: `buildbarn-resources` (S3 CAS + bb-storage IRSA + ECR),

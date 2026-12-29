@@ -76,12 +76,12 @@ the trade-off for being able to lint real GitLab configs at all.
   check-jsonschema; pinning it explicitly so the py_binary
   resolves it cleanly).
 - Bumped rules_uv pin to 0.7.3 (registry-markers handling
-  surfaced when validating savvi-aggregator member lockfiles).
+  surfaced when validating downstream aggregator member lockfiles).
 
 ### 0.1.0 — initial release
 
-Lifted from `savvi/gitlab/` after the rules stabilized against
-real-world `.gitlab-ci.yml` files (selectsmart-engine, savvi-ops).
+Lifted from a downstream Bazel aggregator after the rules stabilized
+against real-world `.gitlab-ci.yml` files.
 
 - **`gitlab_ci_validate(name, src)`** — build-action rule. Pins
   the official GitLab CI JSON Schema (the file

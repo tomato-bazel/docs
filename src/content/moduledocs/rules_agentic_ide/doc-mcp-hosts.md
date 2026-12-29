@@ -55,7 +55,7 @@ package manager; the bridge is `mcp_bazel_server`.
 #### NpmHost (aspect_rules_js + pnpm-lock.yaml)
 
 ```python
-## .agents/BUILD.bazel — savvi already has aspect_rules_js + pnpm-lock.yaml.
+## .agents/BUILD.bazel — a downstream workspace already has aspect_rules_js + pnpm-lock.yaml.
 ## 1. add the server packages to package.json, re-lock (pnpm install).
 ## 2. run the package's bin via the generated bin loader (hermetic, pinned):
 load("@npm//:@modelcontextprotocol/server-postgres/package_json.bzl", postgres = "bin")
@@ -67,18 +67,18 @@ mcp_bazel_server(name = "postgres", target = ":postgres_launcher")
 The per-package `bin` loader path is package-specific, so this stays an
 explicit two-liner rather than a magic macro. (A thin `mcp_npm_server`
 convenience can be added once the bin-loader pattern is uniform across
-savvi's servers.)
+a downstream workspace's servers.)
 
 #### PypiHost (rules_uv + uv.lock)
 
 ```python
-## savvi already has pyproject.toml + uv.lock. Add the server to the deps,
+## a downstream workspace already has pyproject.toml + uv.lock. Add the server to the deps,
 ## re-lock, expose its console-script as a runnable target, then:
 mcp_bazel_server(name = "git", target = "//.agents:mcp_server_git")
 ##    → bazel run //.agents:mcp_server_git
 ```
 
-### savvi's 17 servers → hosts
+### a downstream workspace's 17 servers → hosts
 
 | Host | Servers |
 |---|---|
@@ -90,7 +90,7 @@ mcp_bazel_server(name = "git", target = "//.agents:mcp_server_git")
 | SystemHost (flag) | serena (until packaged) |
 
 → **10 of 17** move from non-hermetic `pnpx`/`uvx` to pinned `bazel run`,
-reusing savvi's existing `pnpm-lock.yaml` + `uv.lock`. The lockfile is the
+reusing a downstream workspace's existing `pnpm-lock.yaml` + `uv.lock`. The lockfile is the
 pin (same pattern as the image digest lock): bumping a server = a reviewable
 lockfile change, reproducible across the team.
 
