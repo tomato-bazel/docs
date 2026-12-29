@@ -1,6 +1,6 @@
 ---
 title: tbzl, the command line
-description: The CLI that will front the tomato-bazel products. What each command does today. Not yet released.
+description: The CLI that will front the tomato-bazel products. What each command does today. Not yet public.
 badge: preview
 editPath: architecture/tbzl.mdx
 ---
@@ -8,8 +8,9 @@ editPath: architecture/tbzl.mdx
 import Callout from "../../../components/Callout.astro";
 import Ev from "../../../components/Ev.astro";
 
-<Callout type="note" title="Not yet released">
-  tbzl is not publicly available yet; there is no install script or release.
+<Callout type="note" title="Not yet public">
+  tbzl is not publicly available yet: version 0.2.0 exists, but only privately, and
+  there is no install script.
   This page documents what it does so the design is visible. To try it early,
   write to [hello@tbzl.dev](mailto:hello@tbzl.dev).
 </Callout>
@@ -27,6 +28,7 @@ the same command.
 | `tbzl build` | Resolves, tests, builds and publishes, against the cache and executor endpoints you pass it | Built |
 | `tbzl module`, `tbzl bump` | Manage `bazel_dep` entries; move a version across every workspace | Built |
 | `tbzl connect` | Signs in to GitHub, GitLab or a cache provider; secrets stay in the OS keychain | Built |
+| `tbzl convert` | Writes Bazel build files for a project that has its own build tool, and checks in CI that they are current. One npm or pnpm project per repository so far | Built |
 | `tbzl maintain` | Garbage-collects disk caches and worktrees | Built |
 | `tbzl build` on Roma | The same command, with Roma as the engine | <Ev is="direction" /> |
 | `tbzl <name>` plugins | Any `tbzl-<name>` on your `PATH` becomes a command, as with git and cargo | <Ev is="direction" /> |

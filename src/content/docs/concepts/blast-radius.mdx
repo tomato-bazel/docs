@@ -23,10 +23,10 @@ Blast radius(`C`) = `rdeps(//…, C)` — the targets that transitively depend o
 
 ## The graph is the oracle
 
-[modgraph](https://github.com/tomato-bazel/modgraph) loads your Bazel target graph once, freezes it, and serves lock-free reads over gRPC. Because it holds the actual dependency edges, a reverse-dependency query returns exactly the affected set — no directory heuristics, no manual test matrix.
+modgraph loads your Bazel target graph once, freezes it, and serves lock-free reads over gRPC. Because it holds the actual dependency edges, a reverse-dependency query returns exactly the affected set — no directory heuristics, no manual test matrix.
 
 - **Precise selection.** Run the tests in the blast radius, filtered to test targets — nothing less, nothing more.
-- **Graph-breaking changes are visible.** Edit a `BUILD` file or a toolchain and the radius widens to match; the runner says so with a reason.
+- **Graph-breaking changes are visible.** Edit `MODULE.bazel` or `.bazelrc` and the runner runs every test. What it can't see is under [test selection](/architecture/test-selection/).
 - **Cross-module reach.** The MCP layer walks reverse-dependency edges *across* module boundaries — the blast radius of a target across the whole constellation.
 
 ## Computing blast radius

@@ -20,8 +20,8 @@ export const NAV: NavGroup[] = [
     { title: "Roma", href: "/architecture/roma/", badge: "preview", snip: "The Bazel-compatible engine in Rust; what its results establish." },
     { title: "Crova", href: "/architecture/crova/", badge: "preview", snip: "The content-addressed store behind the shared cache." },
     { title: "Test selection", href: "/architecture/test-selection/", badge: "preview", snip: "modgraph and tap: what a change reaches, and what the graph can't see." },
-    { title: "tbzl CLI", href: "/architecture/tbzl/", badge: "preview", snip: "The command line, not yet released." },
-    { title: "Truss", href: "/architecture/truss/", badge: "design", snip: "A design for one source depot." },
+    { title: "tbzl CLI", href: "/architecture/tbzl/", badge: "preview", snip: "The command line, not yet public." },
+    { title: "Truss", href: "/architecture/truss/", badge: "preview", snip: "One source depot. Parts run internally; not a product." },
   ]},
   { group: "Conformance", items: [
     { title: "Overview", href: "/conformance/", snip: "How the registry is doing against every invariant, right now." },
