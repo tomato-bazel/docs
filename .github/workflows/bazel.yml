@@ -47,7 +47,7 @@ jobs:
       - name: Check that the Bazel files are current
         env:
           GH_TOKEN: ${{ steps.tbzl-token.outputs.token }}
-          TBZL_VERSION: v0.2.0
+          TBZL_VERSION: v0.3.0
           TBZL_SHA256: ed49a5da021412fa8cae381b575dac5ce72c4d38474383e7ada1f2f98ff75445
         run: |
           set -euo pipefail
