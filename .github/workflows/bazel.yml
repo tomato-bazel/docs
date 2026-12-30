@@ -48,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.tbzl-token.outputs.token }}
           TBZL_VERSION: v0.3.0
-          TBZL_SHA256: ed49a5da021412fa8cae381b575dac5ce72c4d38474383e7ada1f2f98ff75445
+          TBZL_SHA256: bc462a25a1bbefbe90b6efe4ae1adbbb51f372f6352e26d8573a25ed2b2d3241
         run: |
           set -euo pipefail
           asset="tbzl-${TBZL_VERSION}-linux-amd64.tar.gz"
