@@ -1,7 +1,7 @@
 # How this repository's npm build becomes a Bazel build. `tbzl convert` reads
 # this file and writes the Bazel files from it, so change this one, not those.
 schema = "tomato.convert.v1"
-importer = { version = "0.2.0" }
+importer = { version = "0.3.0" }
 
 [[project]]
 root = "."
