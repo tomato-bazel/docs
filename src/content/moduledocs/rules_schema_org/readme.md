@@ -42,5 +42,5 @@ Apache Jena needs a **Java 17+** runtime; `.bazelrc` pins
 
 ## Replaces
 
-The ad-hoc `savvi-studio/tools/schemaorg` index generator — superseded
+A downstream application's ad-hoc schemaorg index generator — superseded
 by a hermetic, sha-pinned, reasoned, queryable grounding ontology.

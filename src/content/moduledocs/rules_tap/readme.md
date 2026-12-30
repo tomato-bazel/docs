@@ -3,7 +3,7 @@ title: "Overview"
 module: "rules_tap"
 ---
 
-The **public** Bazel surface for [tap](https://github.com/fastverk/tap) — SAVVI's Test Automation
+The **public** Bazel surface for [tap](https://github.com/fastverk/tap) — a Test Automation
 Platform (change-based test selection, target-graph impact analysis, flake tracking, culprit-finding).
 
 This repo ships only the thin Starlark rules + the **prebuilt `tap` CLI** (fetched per-arch from this

@@ -98,7 +98,7 @@ landed in the legacy spec. Surfacing them would mean pulling
 from the Registry endpoint as a second source — same per-resource-
 file shape as the v0.0.1 source, but only for the resources the
 legacy spec is missing. v0.7+ work item; not on the current
-roadmap because demand is low (savvi-ops, the design's stress
+roadmap because demand is low (an ops repo, the design's stress
 test, hits ~1 of 87 in-use AWS types as a registry-only).
 
 #### Alternatives considered

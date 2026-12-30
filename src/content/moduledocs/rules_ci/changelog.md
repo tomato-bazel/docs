@@ -25,7 +25,7 @@ Ships:
   - `gitlab-parse` — `.gitlab-ci.yml` → IR with custom-tag
     tolerance (GitLab's `!reference`, `!file`, `!base64`).
   - `ci-aggregator` — fleet IR + Markdown similarity report.
-    Direct Rust replacement for savvi's Python ci_analysis
+    Direct Rust replacement for a downstream workspace's Python ci_analysis
     aggregator.
 - **Bazel rule stubs** under `rules/defs.bzl`:
   - `ci_yaml_aggregate(name, members)` — fully working, backed by
